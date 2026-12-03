@@ -1,17 +1,17 @@
 ---
 name: td-network-cleanup
-description: Clean up TouchDesigner network layout — alignment, spacing, annotations, colors. Use after builds to organize operators.
+description: Clean up TouchDesigner network layout — alignment, spacing, annotations, colors. Asks before deleting existing annotations. Use after builds to organize operators.
 ---
 
 # Cleanup
 
-Organize operator networks into clean, readable layouts. Only moves, resizes, colors, and annotates — never creates functional operators or changes parameters.
+Organize operator networks into clean, readable layouts. Only moves, resizes, colors, and annotates — never creates functional operators or changes parameters. Deletes nothing without the user's yes.
 
 ## Process
 
 0. **Load `td-node-layout` skill** — required for spacing, padding formulas, and containment checks. Do not skip this step
 1. **Survey** — `list_operators(path, depth=2)` for positions, sizes, overlaps, and existing annotations. Use `get_connections(path, graph=true)` for full signal flow topology in execution order
-2. **Delete old annotations** — destroy any existing `annotateCOMP` ops before reorganizing
+2. **Existing annotations: ask first** — list every existing `annotateCOMP` (name + title) and ask the user: replace them, or keep them? Delete only the ones the user says to replace. No answer or a no → keep: move/resize/retitle in place with `annotation(path=...)`. Annotations created in this same session need no question
 3. **Plan layout** — identify functional groups, chains, parallel branches. Independent groups go **side-by-side** when they have similar vertical extent (saves space vs stacking). Use actual `nodeWidth`/`nodeHeight` to compute bounding boxes. Replace long cross-network wires with selectCHOP `chop` parameter references — especially for merge inputs and fan-out patterns
 4. **Apply layout** — use `reposition_operators` to batch-move operators (see Positioning below)
 5. **Check vertical spacing** — ensure enough Y gap between groups for annotation headers (60px top padding) + 20px gap between annotations. If groups are too close, move ops down before annotating
@@ -53,7 +53,8 @@ Load the `td-node-layout` skill for full positioning rules (spacing, flow direct
 
 - **Annotations are properties not parameters** — `nodeX`, `nodeY`, `nodeWidth`, `nodeHeight` must be set via `execute_code`, not `set_parameters`
 - **Text dumped in the title** — `annotation(comment=...)` sets `Titletext` only; explanation must go in `Bodytext` via `set_parameters` (see Annotation Rules)
-- **Forgetting to delete old annotations** — leftover `annotateCOMP` ops overlap with new ones
+- **Deleting annotations unasked** — a user's annotations hold their notes; never destroy one without a yes (step 2)
+- **Leftover annotations** — kept `annotateCOMP` ops must be refit to the new layout, or they overlap the new ones
 - **Not verifying containment** — after creating annotations, check all ops are inside the box and below the header
 - **Insufficient vertical spacing** — minimum ~105px Y gap between last op in one group and first op in the next (25px bottom padding + 20px gap + 60px top padding)
 - **Never use `networkbox` mode** — hides the op from Python, making it undeletable via code

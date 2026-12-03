@@ -8,6 +8,14 @@ versions are tracked in `VERSION` and the Claude plugin manifests.
 
 ## [Unreleased]
 
+## [1.4.4] - 2026-12-03
+
+### Changed
+- **`td-network-cleanup` asks before deleting annotations.** It lists the
+  existing annotations and deletes only those the user says to replace;
+  otherwise it keeps them and refits them to the new layout. Its description
+  says so. It used to delete every existing annotation before reorganizing.
+
 ## [1.4.3] - 2026-11-15
 
 ### Changed
