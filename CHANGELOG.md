@@ -8,6 +8,16 @@ versions are tracked in `VERSION` and the Claude plugin manifests.
 
 ## [Unreleased]
 
+### Added
+- **`td-general`: live results win over skill text.** `get_help` and local
+  `get_docs` reflect the running build, so when a skill claim contradicts
+  them or fails when tested, the agent trusts the live result.
+- **`CLAUDE.md`: keeping skills current across builds.** Skills point to
+  `get_help` / `get_docs` instead of restating parameter and API details, and
+  mark tested claims with the build they were checked on. A new "New
+  TouchDesigner builds" section has maintainers read the Release Notes once
+  per build and recheck the claims they touch.
+
 ## [1.4.4] - 2026-12-03
 
 ### Changed

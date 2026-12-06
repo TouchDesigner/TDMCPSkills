@@ -114,6 +114,7 @@ Ambiguous intent → ask which applies before loading. Multi-domain builds → l
 - `get_docs(query=..., kind=concept)` for conceptual operator articles beyond `get_help` parameters
 - Drill into a `section` (`get_docs(page="TOP_Class", section="Members")`) — class pages inline the full inheritance (~10K tokens); don't pull whole pages
 - `sections_available` in the response tells you what you can drill into next
+- `get_help` and local `get_docs` reflect the running build — when a skill claim contradicts them or fails when tested, trust the live result
 
 ## Universal Gotchas
 

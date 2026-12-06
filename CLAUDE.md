@@ -23,6 +23,14 @@ Skills for the TouchDesigner MCP server. Each skill teaches Claude how to work w
 - No tables — use bullet lists
 - Procedures over declarations — teach *how to approach*, not *what to produce*
 - All skill directories must use `td-` prefix for namespace isolation
+- Don't restate what `get_help` / `get_docs` return (parameter names, menus, Python API) — point to the tool; skills hold only what the docs don't say (pitfalls, tested behavior)
+- Mark a claim found by testing with the build it was checked on: `(verified 2025.33230)`
+
+## New TouchDesigner builds
+
+- When a new build ships, read the [Release Notes](https://docs.derivative.ca/Release_Notes) from the build the skills were last checked on up to it
+- Recheck every claim those notes touch and every `(verified …)` claim in the skills; update the build or fix the claim
+- One pass per build, by a maintainer — agents in user sessions never do this
 
 ## Changelog
 
