@@ -8,6 +8,33 @@ versions are tracked in `VERSION` and the Claude plugin manifests.
 
 ## [Unreleased]
 
+### Fixed
+- **`td-build-planning`: in\* connector order.** The skill said a COMP's input
+  connectors follow creation order. They follow the in\* op names alphanumerically,
+  one sequence across all families, as the In TOP page says. Creation order and
+  node position are ignored, renaming re-orders, and `connectorder` overrides.
+  Verified on 2025.33230 and 2025.33500.
+
+### Added
+- **`td-comp-architecture`:**
+  - the connector-order rule;
+  - `Connector.inOP` / `outOP` to find the op behind a connector;
+  - `inPOP`/`outPOP` and `inMAT`/`outMAT` in the in/out list;
+  - `parent.Shortcut` searching ancestors only;
+  - `iop` paths resolving from the COMP's parent;
+  - `ParGroup.isDefault` being missing.
+- **`td-dat-family`:** names DAT scripts get without an import (`CookLevel`, `math`,
+  `re`, …; full set in `__main__.tdMasterBuiltins`).
+- **`td-review-network`:**
+  - errors stay on the op that raised them, so trace downstream too;
+  - never-cooked ops report nothing;
+  - reading CHOP, DAT or TOP output cooks the op.
+- **`td-network-cleanup`:**
+  - utility annotations are left out of `children` (find them with `includeUtility=True`);
+  - `create()` ignores an annotation's name;
+  - `enclosedOPs` / `enclosedBy` give box membership.
+- **`td-python-extension`:** `OP.id` lasts only for the session.
+
 ## [1.4.4] - 2026-12-03
 
 ### Changed

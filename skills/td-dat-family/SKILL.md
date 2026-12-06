@@ -117,6 +117,7 @@ Example: `/project1/MyEffect/scripts/helper` → `code/py/MyEffect/scripts/helpe
 ## Pitfalls
 
 - **Language not set** — textDAT defaults to `plain`, no syntax highlighting or error checking
+- **Names that need no import** — DAT scripts and callbacks get `CookLevel`, `ParMode` and other TD enums, `Dict`/`List`, and the modules `math`, `re`, `sys`, `collections`, `inspect`, `traceback`, `warnings`, `enum`. Full set: `__main__.tdMasterBuiltins` (undocumented). A static check that only knows builtins + `dir(td)` flags these falsely
 - **Using textDAT for tables** — use tableDAT for row/column data
 - **chopexec without selective cooking** — can fire excessively, use with quantized/selective nullCHOP upstream
 - **Blocking Python in callbacks** — callbacks run on main thread, no HTTP/heavy compute. Use `run()` with `delayFrames` for deferred work
