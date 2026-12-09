@@ -31,6 +31,7 @@ Skills for the TouchDesigner MCP server. Each skill teaches Claude how to work w
 - When a new build ships, read the [Release Notes](https://docs.derivative.ca/Release_Notes) from the build the skills were last checked on up to it
 - Recheck every claim those notes touch and every `(verified …)` claim in the skills; update the build or fix the claim
 - One pass per build, by a maintainer — agents in user sessions never do this
+- `get_help` answers from a catalog extracted from one build (`menuDataVersion`), not the running build — check parameter-name claims against a live operator (`get_parameters` with `include_defaults=true`), not against `get_help`
 
 ## Changelog
 
