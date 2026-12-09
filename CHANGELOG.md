@@ -13,7 +13,7 @@ versions are tracked in `VERSION` and the Claude plugin manifests.
   connectors follow creation order. They follow the in\* op names alphanumerically,
   one sequence across all families, as the In TOP page says. Creation order and
   node position are ignored, renaming re-orders, and `connectorder` overrides.
-  Verified on 2025.33230 and 2025.33500.
+  Verified on 2025.33230, 2025.33500 and 2025.33550.
 
 ### Added
 - **`td-comp-architecture`:**

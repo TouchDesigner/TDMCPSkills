@@ -41,7 +41,7 @@ Use `edit_custom_parameters` tool — `add`, `edit`, `delete`, `sort`, `rename`,
 - `enableExpr` — grey out conditionally: `par.enableExpr = 'me.par.SomeToggle'`
 - `startSection` — visual divider above a parameter
 - **Pulse from Python**: `comp.par.PulseName.pulse()`, not `comp.pulse('PulseName')`
-- **Is a group at default?** — `ParGroup.isDefault` is documented but missing (2025.33230, 2025.33500); use `all(p.isDefault for p in group)`
+- **Is a group at default?** — `ParGroup.isDefault` is documented but missing (2025.33230, 2025.33500, 2025.33550); use `all(p.isDefault for p in group)`
 
 ## State Output Pattern
 
