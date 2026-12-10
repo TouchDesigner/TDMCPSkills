@@ -13,6 +13,10 @@ Creating, copying and reacting to custom parameters and sequences. All verified 
 - **`blockSize` takes whatever follows** — it absorbs the next N parameters on the page, related or not, and clamps to the number that exist. Add all the sequence's fields, set `blockSize` to exactly that count, then add other parameters
 - **Don't insert inside a sequence** — a parameter whose `order` falls between the header and the first block dissolves the sequence (`blockSize` and `numBlocks` become 0); inside a lone block it splits the block. Recover by destroying the inserted parameter, not by setting `blockSize` again
 
+## Page references
+
+- **`sortCustomPages` breaks held Page objects** — each then points to whichever page now sits at its old position, so `append*()` and `destroy()` hit the wrong page with no error. Sort last, or look the page up again: `next(p for p in comp.customPages if p.name == 'X')`
+
 ## Copying parameters
 
 - **`appendParGroup(name, parGroup=src)` is partial** — copies the first component's default only (XYZ, RGBA: the rest become 0), no expressions. Copy `default` and `expr` per par afterwards
