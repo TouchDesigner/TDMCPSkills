@@ -38,6 +38,8 @@ Routes parameter changes to handlers. Standard setup:
 - `pars` = `*` (all custom pars) — a glob pattern, not a list. Empty `pars` watches nothing (silently inert)
 - `builtin` = False
 - **Fires NEXT cook** — a pulse handled here is observable the following tick; same-tick reads of the result miss it
+- **No re-entry** — a par set inside the callback fires no second callback; finish the work in the first (verified 2025.33550)
+- **Same op, new path = no callback** — changing an OP par from `./a` to `a`'s full path is not a value change (verified 2025.33550)
 
 Key callbacks:
 ```python
@@ -116,6 +118,9 @@ Example: `/project1/MyEffect/scripts/helper` → `code/py/MyEffect/scripts/helpe
 
 ## Pitfalls
 
+- **Copied COMP, same file** — a copy's synced DATs point at the original's files, so editing the copy overwrites the file and the original DAT. Set `syncfile=False` on the copy's DATs first (verified 2025.33550)
+- **BOM in synced files** — TD writes a UTF-8 BOM when the text has non-ASCII characters. Read with `encoding='utf-8-sig'` (verified 2025.33550)
+- **Delayed runs wait on a paused timeline** — `run(..., delayFrames=n)` counts root timeline frames. Step it with `op('/').time.frame += 1` (verified 2025.33550)
 - **Language not set** — textDAT defaults to `plain`, no syntax highlighting or error checking
 - **Using textDAT for tables** — use tableDAT for row/column data
 - **chopexec without selective cooking** — can fire excessively, use with quantized/selective nullCHOP upstream

@@ -35,6 +35,7 @@ COMPs use in/out ops to define their boundaries:
 
 Use `edit_custom_parameters` tool — `add`, `edit`, `delete`, `sort`, `rename`, `delete_page`. Name = code identifier, Label = human-readable display. Custom pars persist in .tox — never create via init scripts.
 
+- **Sequences, copying pars, layout limits** — read `reference.md` before building or copying custom parameters in Python
 - `enableExpr` — grey out conditionally: `par.enableExpr = 'me.par.SomeToggle'`
 - `startSection` — visual divider above a parameter
 - **Pulse from Python**: `comp.par.PulseName.pulse()`, not `comp.pulse('PulseName')`
