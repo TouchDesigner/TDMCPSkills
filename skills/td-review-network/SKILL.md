@@ -30,6 +30,9 @@ Validate completed builds. Check for errors, verify structure, diagnose root cau
 
 - **Always trace upstream** — if error op looks correct, follow input chain to find actual broken node
 - **Chain reactions** — 5 errors from 1 missing connection = 1 fix, not 5. Group them
+- **Errors stay where raised** — ops downstream of an error show none but get bad input. Trace downstream too, entering COMPs through `comp.inputConnectors[i].inOP`
+- **Never-cooked = silent** — an op with `totalCooks == 0` reports no errors or warnings yet; dead-end ops nothing pulls on never cook. Not clean, just unchecked
+- **Reading output cooks** — CHOP `numChans`/`chans()`/`numSamples`, DAT `text`/`numRows`, TOP `width` cook the op and run its Script callbacks. `errors()`, `warnings()`, `par.eval()`, `totalCooks` don't
 - **False errors from cook order** — on first cook, some ops error because upstream hasn't cooked yet. `pulse_parameter` to reinit feedback, recheck
 - **Feedback sims need time** — don't judge on frame 0, `pulse_parameter` for init+start, wait, then check
 - **Read shader code** — GLSL errors need actual code to diagnose, not just the error message

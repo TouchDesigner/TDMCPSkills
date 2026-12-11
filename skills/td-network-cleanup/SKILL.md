@@ -57,4 +57,7 @@ Load the `td-node-layout` skill for full positioning rules (spacing, flow direct
 - **Leftover annotations** — kept `annotateCOMP` ops must be refit to the new layout, or they overlap the new ones
 - **Not verifying containment** — after creating annotations, check all ops are inside the box and below the header
 - **Insufficient vertical spacing** — minimum ~105px Y gap between last op in one group and first op in the next (25px bottom padding + 20px gap + 60px top padding)
+- **Utility annotations are invisible** — an annotateCOMP with `.utility = True` is left out of `children`, `findChildren()`, `ops()`; list with `findChildren(type=annotateCOMP, maxDepth=1, includeUtility=True)`. Editor-made ones are not utility; script-made ones can be
+- **`create(annotateCOMP, 'name')` ignores the name** — set `.name` afterwards
+- **Containment from Python** — `annotateCOMP.enclosedOPs` lists the ops inside the box, `OP.enclosedBy` the boxes around an op
 - **Never use `networkbox` mode** — hides the op from Python, making it undeletable via code

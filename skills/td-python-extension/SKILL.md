@@ -113,6 +113,8 @@ storedItems = [
 self.stored = StorageManager(self, ownerComp, storedItems)
 ```
 
+- **`OP.id` is session-only** — stable across renames while TD runs, reassigned when the project is reopened. Don't store it; store paths
+
 ## scriptTOP + numpy
 
 `copyNumpyArray()` **must** run inside `onCook` — calling it elsewhere raises `tdError`.
