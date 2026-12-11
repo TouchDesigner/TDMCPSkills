@@ -105,7 +105,7 @@ Ambiguous intent → ask which applies before loading. Multi-domain builds → l
 - Batch multiple types in one call
 - Menu values are included in the response — no extra lookups
 - Use `pattern`/`names` filters instead of `include_defaults`
-- Empty filtered result = your name guess was wrong, not a missing parameter — re-run `get_help` unfiltered and match by label (blurTOP blur amount = `size`, label "Filter Size")
+- Empty filtered result usually = your name guess was wrong — re-run `get_help` unfiltered and match by label (blurTOP blur amount = `size`, label "Filter Size"); still missing → check the live op with `get_parameters(path, include_defaults=true)` (its `pattern` takes one glob, no commas) before concluding it doesn't exist
 
 ## Get Docs
 
@@ -114,6 +114,7 @@ Ambiguous intent → ask which applies before loading. Multi-domain builds → l
 - `get_docs(query=..., kind=concept)` for conceptual operator articles beyond `get_help` parameters
 - Drill into a `section` (`get_docs(page="TOP_Class", section="Members")`) — class pages inline the full inheritance (~10K tokens); don't pull whole pages
 - `sections_available` in the response tells you what you can drill into next
+- Local `get_docs` reflects the running build (`status` names it); `get_help` reads a catalog from the build in `menuDataVersion`, which can lag and miss parameters (inCHOP `connectorder`) — when a skill, `get_help` or `get_docs` disagrees with a live op or a test, trust the live result
 
 ## Universal Gotchas
 
