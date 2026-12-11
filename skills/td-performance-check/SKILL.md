@@ -52,7 +52,7 @@ Prefer expressions over exports — same performance, but parameters stay editab
 
 - **Avoid**: driving parameters (use expressions), copying data between ops (wire them), animation (use CHOPs), conditional logic on signals (use limit/logic CHOPs)
 - **OK**: extension event callbacks, one-off setup, scriptCHOP with minimal static logic, temporary debugging
-- **Memory leaks** (bug, 2025.33550) — avoid these in code that runs often: `for group in block` on a sequence block (use `for par in block.par`), and reading `customPages` or `pages` (use `par.page.name` for each of `comp.customPars`). [Report](https://forum.derivative.ca/t/memory-leaks-in-python-when-reaading-sequences-and-pages/1031245). blobtrackTOP callbacks leak much faster: see `td-top-family`
+- **Memory leaks** (bug, 2025.33550) — avoid these in code that runs often: `for group in block` on a sequence block (use `for par in block.par`), and reading `customPages` or `pages` (use `par.page.name` for each of `comp.customPars`). [Report](https://forum.derivative.ca/t/memory-leaks-in-python-when-reading-sequences-and-pages/1031245). blobtrackTOP callbacks leak much faster: see `td-top-family`
 - **expressionCHOP** — runs Python per sample per frame, can be heavy on high-sample-count CHOPs. Consider compiled alternatives (mathCHOP, functionCHOP, etc.) when possible
 
 ## Profiling
