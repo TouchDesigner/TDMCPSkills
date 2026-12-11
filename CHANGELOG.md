@@ -8,6 +8,14 @@ versions are tracked in `VERSION` and the Claude plugin manifests.
 
 ## [Unreleased]
 
+### Added
+- **`td-chop-family`: a Script CHOP bug that causes extra cooks** when Modify
+  Outside of Cook is on, and how to avoid it.
+- **`td-comp-architecture`: Geo Text COMP baseline alignment** uses the last
+  line of multi-line text, and how to anchor the first.
+- **`td-top-family`: a Cache TOP keeps the first image it reads in a frame.**
+  All checked on 2025.33550.
+
 ## [1.4.5] - 2026-12-10
 
 ### Changed
