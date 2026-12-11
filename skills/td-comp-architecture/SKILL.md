@@ -84,3 +84,4 @@ When two sub-COMPs have identical networks but different parameter values (e.g. 
 - **Editing clone-controlled internals** — changes silently revert, customize via external ops only
 - **Relative paths across COMPs** — use parent shortcuts instead
 - **Custom par naming** — uppercase first letter, then lowercase + digits only. `Campadding` not `camPadding` or `CAMpadding`
+- **Copying a COMP can crash TD** (2025.33550) — when its Operator Viewer (`opviewer`) shows a Render TOP of a *cloned* Geometry COMP inside it. Save, then clear `opviewer` or set `allowCooking = False` on the source before `copy()`; restore after. [Report](https://forum.derivative.ca/t/copy-paste-comp-crash/1031178)
