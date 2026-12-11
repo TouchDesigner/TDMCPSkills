@@ -1,6 +1,6 @@
 ---
 name: td-lister-ui
-description: Lister and TreeLister UI — tables, interactive lists, data browsers. Use when building list-based interfaces.
+description: TouchDesigner Lister and TreeLister UI — tables, interactive lists, data browsers. Use when building list-based interfaces.
 ---
 
 # Lister UI
