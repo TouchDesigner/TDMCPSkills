@@ -8,6 +8,13 @@ versions are tracked in `VERSION` and the Claude plugin manifests.
 
 ## [Unreleased]
 
+### Added
+- **`td-comp-architecture`: copying a COMP can crash TouchDesigner** when its
+  Operator Viewer shows a render of a cloned Geometry COMP, and how to avoid it.
+- **`td-performance-check`: skipping cooks.** Holding a Render TOP's image,
+  the extra cook from Lock, and stateful TOPs cooking twice in a frame.
+  All checked on 2025.33550.
+
 ## [1.4.5] - 2026-12-10
 
 ### Changed

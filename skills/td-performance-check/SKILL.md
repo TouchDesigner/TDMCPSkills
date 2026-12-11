@@ -72,3 +72,11 @@ Operators cook when:
 - Explicitly force-cooked: `op.cook(force=True)`
 
 `viewer=True` is a UI hint, not a cook guarantee. Ops inside unopened COMPs won't cook.
+
+## Skipping Cooks
+
+Checked on 2025.33550 with a Blob Track TOP and a Render TOP:
+- **Render TOP re-renders on every frame it's pulled** — even if nothing changed, even with Render off
+- **Hold an image** — Cache TOP after it, `cachesize=1`; `active` off stops it pulling its input
+- **Lock isn't a per-frame switch** — turning on `lock` costs an extra cook. Use `bypass` or a Cache TOP
+- **Stateful TOPs (Blob Track)** — `cook()` in `onFrameStart` plus a later read can cook twice, stepping its state twice. Let operators pull it instead: Null TOP → Info CHOP → CHOP Execute DAT
