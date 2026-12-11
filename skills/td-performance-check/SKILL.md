@@ -64,6 +64,10 @@ Use `get_cook_performance` to identify bottlenecks:
 
 Use `inspect_values` to check runtime state. TOPs: `sample_grid=8` for stats + grid (prefer over `view_operator`).
 
+On macOS (verified 2025.33550):
+- **Low Power Mode caps TD at 60 FPS** — check it before blaming the network for a 60 FPS ceiling
+- **Measure memory with `footprint -p <pid>`** — it doesn't pause TD. `vmmap` suspends the process while it runs, dropping TD to about 1 FPS and skewing any speed test running at the same time
+
 ## Cooking Rules
 
 Operators cook when:
@@ -80,3 +84,6 @@ Checked on 2025.33550 with a Blob Track TOP and a Render TOP:
 - **Hold an image** — Cache TOP after it, `cachesize=1`; `active` off stops it pulling its input
 - **Lock isn't a per-frame switch** — turning on `lock` costs an extra cook. Use `bypass` or a Cache TOP
 - **Stateful TOPs (Blob Track)** — `cook()` in `onFrameStart` plus a later read can cook twice, stepping its state twice. Let operators pull it instead: Null TOP → Info CHOP → CHOP Execute DAT
+- **Skip frames where the input didn't change** — Composite TOP (`operand=difference`) of the input and the previous frame → Analyze TOP (`op=maximum`) → in `onFrameStart`, read it with `numpyArray(delayed=True)` and set the heavy TOP's `bypass` when the value is 0
+- **The delayed read is one frame late** — it returns the previous frame's result, so feed the heavy TOP the previous frame (Cache TOP, `cachesize=2`, `outputindex=-1`) to track the frame the decision was about. Delay anything paired with its output, such as a depth image, the same way
+- **Reading a TOP in Python without stalling** — `sample()` and `numpyArray()` wait for the GPU to finish the TOP; `numpyArray(delayed=True)` doesn't. It returns `None` on its first call
