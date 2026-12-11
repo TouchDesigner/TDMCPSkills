@@ -1,6 +1,6 @@
 ---
 name: td-working-mode
-description: Working posture — route work to the agent's strengths (code-on-disk + empirical verification) and away from blind spatial node-building. Load when building, or when you catch yourself placing nodes by guesswork. Sibling to td-colab.
+description: Working posture for TouchDesigner — route work to the agent's strengths (code-on-disk + empirical verification) and away from blind spatial node-building. Load when building, or when you catch yourself placing nodes by guesswork. Sibling to td-colab.
 ---
 
 # Working Mode — route to where your senses reach
