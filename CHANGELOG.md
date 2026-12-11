@@ -8,6 +8,11 @@ versions are tracked in `VERSION` and the Claude plugin manifests.
 
 ## [Unreleased]
 
+### Added
+- **Memory leaks in TouchDesigner, and how to avoid them.** `td-top-family`: Blob
+  Track TOP callbacks. `td-performance-check`: looping over a sequence block, and
+  reading `customPages` or `pages`. All checked on 2025.33550.
+
 ## [1.4.5] - 2026-12-10
 
 ### Changed
