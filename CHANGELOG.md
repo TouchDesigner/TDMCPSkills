@@ -12,9 +12,10 @@ versions are tracked in `VERSION` and the Claude plugin manifests.
 - **`td-comp-architecture`: copying a COMP can crash TouchDesigner** when its
   Operator Viewer shows a render of a cloned Geometry COMP, and how to avoid it.
 - **`td-performance-check`: skipping cooks.** Holding a Render TOP's image,
-  the extra cook from Lock, stateful TOPs cooking twice in a frame, and
-  bypassing a heavy TOP on frames where its input didn't change, using a
-  delayed `numpyArray()` read. All checked on 2025.33550.
+  the extra cook from Lock, and bypassing a heavy TOP on frames where its
+  input didn't change, using a delayed `numpyArray()` read. Cooking a stateful
+  TOP from Python without a second cook, and watching a TOP's cooks cheaply.
+  All checked on 2025.33550.
 - **`td-performance-check`: measuring on macOS.** Low Power Mode caps TD at
   60 FPS, and `vmmap` pauses TD while `footprint` doesn't.
 - **`td-top-family`: `sample()` stalls the GPU;** use `numpyArray(delayed=True)`.

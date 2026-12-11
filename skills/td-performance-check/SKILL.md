@@ -83,7 +83,9 @@ Checked on 2025.33550 with a Blob Track TOP and a Render TOP:
 - **Render TOP re-renders on every frame it's pulled** — even if nothing changed, even with Render off
 - **Hold an image** — Cache TOP after it, `cachesize=1`; `active` off stops it pulling its input
 - **Lock isn't a per-frame switch** — turning on `lock` costs an extra cook. Use `bypass` or a Cache TOP
-- **Stateful TOPs (Blob Track)** — `cook()` in `onFrameStart` plus a later read can cook twice, stepping its state twice. Let operators pull it instead: Null TOP → Info CHOP → CHOP Execute DAT
 - **Skip frames where the input didn't change** — Composite TOP (`operand=difference`) of the input and the previous frame → Analyze TOP (`op=maximum`) → in `onFrameStart`, read it with `numpyArray(delayed=True)` and set the heavy TOP's `bypass` when the value is 0
 - **The delayed read is one frame late** — it returns the previous frame's result, so feed the heavy TOP the previous frame (Cache TOP, `cachesize=2`, `outputindex=-1`) to track the frame the decision was about. Delay anything paired with its output, such as a depth image, the same way
+- **Cooking a stateful TOP (Blob Track) from Python** — `cook(force=True)` in `onFrameStart`, then read its results right away. A later read in the same frame cooks it again, stepping its state twice, if any of its inputs re-cooks after that first cook: a live source does. Cache TOP inputs don't (a Cache TOP keeps the first image it reads in a frame)
+- **Keep `bypass` on skipped frames** even when Python drives the cook — anything else that pulls the TOP (an open viewer, a user's Info DAT) makes an un-bypassed TOP process the repeated image
+- **Watching a TOP's cooks** — point the Info CHOP at a Null TOP after it, not at the TOP: it builds every info channel before `iscope`. A Blob Track TOP has five per blob: 0.73 ms a frame for `total_cooks` alone with ~2,800 blobs, against 0.007 ms through a Null
 - **Reading a TOP in Python without stalling** — `sample()` and `numpyArray()` wait for the GPU to finish the TOP; `numpyArray(delayed=True)` doesn't. It returns `None` on its first call
