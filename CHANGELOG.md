@@ -19,6 +19,16 @@ versions are tracked in `VERSION` and the Claude plugin manifests.
   (`td-dat-family`); parameter equality (`td-python-extension`); full paths
   after a rename (`td-general`); letter ranges in patterns (`td-chop-family`).
 
+## [1.4.5] - 2026-12-10
+
+### Changed
+- **`td-top-family` asks before deleting leftover GLSL companion DATs.** Its
+  post-build sweep lists the `_pixel`, `_compute` and `_info` DATs that are not
+  docked and deletes them only on the user's yes. Its description says so. It
+  used to delete them unasked.
+- **`td-review-network`, `td-working-mode` and `td-lister-ui` name
+  TouchDesigner in their descriptions.**
+
 ## [1.4.4] - 2026-12-03
 
 ### Changed
