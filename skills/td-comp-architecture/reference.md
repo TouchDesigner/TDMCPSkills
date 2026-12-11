@@ -4,6 +4,8 @@ Creating, copying and reacting to custom parameters and sequences. All verified 
 
 ## Sequence pitfalls
 
+Several of these are bugs: [Report](https://forum.derivative.ca/t/custom-parameter-sequence-bugs/1030914)
+
 - **No digits in sequence names** — with `Text1sequence` and `Text2sequence` on one COMP, adding a block to `Text1sequence` takes over `Text2sequence`'s block 0. Any N / N+1 pair collides. Use letters: `Textasequence`, `Textbsequence`
 - **Copying a sequence's fields** — same base names as the source + setting the new `blockSize` renames the *source's* blocks. Instead:
   1. `page.appendSequence('Bseq')`
