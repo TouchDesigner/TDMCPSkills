@@ -8,6 +8,10 @@ versions are tracked in `VERSION` and the Claude plugin manifests.
 
 ## [Unreleased]
 
+### Added
+- **`td-top-family` covers Blob Track TOP pitfalls.** What its callbacks omit,
+  when `onBlobTrack` isn't called, and Expired Time being ignored.
+
 ## [1.4.5] - 2026-12-10
 
 ### Changed
