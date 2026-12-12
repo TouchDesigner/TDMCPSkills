@@ -11,8 +11,9 @@ versions are tracked in `VERSION` and the Claude plugin manifests.
 ### Added
 - **`td-comp-architecture` has a `reference.md` on custom parameters in Python:**
   sequence bugs and pitfalls, page references after sorting, what
-  `appendParGroup` doesn't copy, layout limits, and detecting block-count
-  changes. Checked on 2025.33550.
+  `appendParGroup` doesn't copy, menu sources, two crashes (`appendParGroup`
+  from the same COMP, `fetch()` then appending parameters), layout limits, and
+  detecting block-count changes. Checked on 2025.33550.
 - **Findings in other skills,** each marked with the build it was checked on:
   Parameter Execute callbacks that don't fire, synced files shared by a copied
   COMP, the BOM in synced files and delayed runs on a paused timeline

@@ -9,7 +9,7 @@ Several of these are bugs: [Report](https://forum.derivative.ca/t/custom-paramet
 - **No digits in sequence names** — with `Text1sequence` and `Text2sequence` on one COMP, adding a block to `Text1sequence` takes over `Text2sequence`'s block 0. Any N / N+1 pair collides. Use letters: `Textasequence`, `Textbsequence`
 - **Copying a sequence's fields** — same base names as the source + setting the new `blockSize` renames the *source's* blocks. Instead:
   1. `page.appendSequence('Bseq')`
-  2. `page.appendParGroup('Copy' + field, parGroup=g)` for each field, under a temporary name
+  2. `page.appendParGroup('Copy' + field, parGroup=g)` for each field, under a temporary name (`g` on the same COMP can crash: see Crashes)
   3. `comp.seq.Bseq.blockSize = n`
   4. Rename the new block's groups: `group.name = 'Field'`
 - **`blockSize` takes whatever follows** — it absorbs the next N parameters on the page, related or not, and clamps to the number that exist. Add all the sequence's fields, set `blockSize` to exactly that count, then add other parameters
@@ -23,6 +23,20 @@ Several of these are bugs: [Report](https://forum.derivative.ca/t/custom-paramet
 
 - **`appendParGroup(name, parGroup=src)` is partial** — copies the first component's default only (XYZ, RGBA: the rest become 0), no expressions. Copy `default` and `expr` per par afterwards
 - **Sequence headers** — can't be copied with `appendParGroup` (raises); use `appendSequence`
+- **Menu sources are evaluated on the new owner** — `appendParGroup` copies `menuSource` and evaluates it at once, so `me.op('child')` errors on a COMP without that child. Blank the source's `menuSource` for the copy, then set it on the copy
+- **The copied default is explicit** — matters for block menus (below)
+
+## Menu sources
+
+- **Block menu + explicit default → textport error per new block** — a sequence-block menu with a `menuSource` and a set `default` prints `tdError: Custom menu parameter expected` (textport only, not `scriptErrors()`) for each block added, by + or `numBlocks`. Clear it with `par.default = ''`; it then reads as the menu's first entry. [Report](https://forum.derivative.ca/t/sequence-block-default-textport-error/1031442)
+- **Set a menu source after what it reads exists** — one that reads `me.seq.X` errors if set before `X` is appended
+
+## Crashes
+
+Both read freed memory, so they don't always crash at once. On macOS, `open -n --env MallocScribble=1 -a TouchDesigner` makes them crash every time.
+
+- **`appendParGroup` from the same COMP** — crashes when the new parameter makes the COMP's custom parameter list grow (from 27 to 28, from 81 to 82). Stage it: copy into a temporary COMP, copy onward from there, destroy the temporary COMP. A source on another COMP is safe. [Report](https://forum.derivative.ca/t/appendpargroup-crash/1031409)
+- **`fetch()` in an expression or `menuSource`, then appending ~30 parameters** — `destroy()` or `unstore()` on that COMP then crashes or freezes. Re-setting or clearing the expression doesn't help. Read `me.storage.get(key)` or `me.storage[key]` instead, or append every parameter before setting the expression. [Report](https://forum.derivative.ca/t/crash-from-custom-pars-on-comps/1031376)
 
 ## Layout limits
 
