@@ -84,7 +84,7 @@ Ambiguous intent → ask which applies before loading. Multi-domain builds → l
 
 ## Paths
 
-- Always relative, never absolute
+- Always relative, never absolute — renaming a COMP leaves full paths to its insides in OP pars dangling (verified 2025.33550)
 - **Sibling** — name only (`null_edges`)
 - **Child** — `./child_name`
 - **Cross-COMP** — parent shortcut (`parent.Project`)

@@ -53,7 +53,7 @@ Built-in sequence parameters (constantCHOP `const`, glslTOP `vec`, etc.) default
 
 ## Pattern Matching (channames, scope, rename)
 
-`*`, `?`, `[xyz]`, `[0-2]`, `[0-6:2]` (range+step), `|` (union), `~` (exclude). No spaces inside `[]`. Works in `channames`, `scope`, `renamefrom`/`renameto`
+`*`, `?`, `[xyz]`, `[0-2]`, `[0-6:2]` (range+step), `|` (union), `~` (exclude). No spaces inside `[]`. Ranges are digits only: `[a-z]` matches just `a` and `z` (verified 2025.33550). Works in `channames`, `scope`, `renamefrom`/`renameto`
 
 ## scriptCHOP with modoutsidecook
 
