@@ -152,4 +152,4 @@ Extension DAT and parameterexecuteDAT at X=-200 (left of origin). Main operator 
   plain attributes — persist anything that must survive via `StorageManager` (see Sync to File)
 - **`findChildren(type=textDAT)` without `maxDepth=1`** — crawls into annotateCOMPs and other utility COMPs, triggering compilation of their internal DATs as Python. Always use `maxDepth=1` when loading sibling modules
 - **Assuming op reference pars are valid** — always check for None before using
-- **`Matrix.numpyArray()` is transposed** — `m[0, 3]` is X translate, but in `m.numpyArray()` it's at `[3, 0]`. Index the array as `[col, row]`, or use `.T` (2025.33550)
+- **`Matrix.numpyArray()` is transposed** — `m[0, 3]` is X translate, but in `m.numpyArray()` it's at `[3, 0]`. Index the array as `[col, row]`, or use `.T` (2025.33550). [Report](https://forum.derivative.ca/t/matrix-numpyarray-result-is-transposed/1032102)
