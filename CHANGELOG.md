@@ -8,6 +8,16 @@ versions are tracked in `VERSION` and the Claude plugin manifests.
 
 ## [Unreleased]
 
+### Added
+- **`td-top-family` covers Blob Track TOP pitfalls.** What its callbacks omit,
+  when `onBlobTrack` isn't called, and Expired Time being ignored.
+- **`td-top-family` covers Blob Track TOP sizes and distances.** How
+  `minblobsize` and `maxblobsize` filter, that `maxmovedistance` and
+  `deletedist` aren't aspect-corrected, that `revivedistance` is compared
+  against the squared distance, that `revivearea` is a plain difference of
+  areas, that `deletenearbytol` is an area ratio, and that the TOP must cook
+  every frame to see a blob go missing.
+
 ## [1.4.5] - 2026-12-10
 
 ### Changed
