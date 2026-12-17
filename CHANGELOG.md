@@ -20,6 +20,8 @@ versions are tracked in `VERSION` and the Claude plugin manifests.
   thousandth of a world unit.
 - **`td-comp-architecture`: Geo Text COMP sizes in Python** ignore Text
   Bounding Box mode, and where `layoutText()` origins sit.
+- **`td-comp-architecture`: Geo Text COMP text sits in its layout box,**
+  centred at (10, 10) by default rather than at the origin.
   All checked on 2025.33550.
 
 ## [1.4.5] - 2026-12-10
