@@ -19,6 +19,8 @@ versions are tracked in `VERSION` and the Claude plugin manifests.
   say it adds and the Layer Mix docs don't say.
 - **`td-comp-architecture`: Geo Text COMP Lift Towards Camera's unit,** a
   thousandth of a world unit.
+- **`td-comp-architecture`: Geo Text COMP Skew's unit,** a shear factor about
+  the baseline (1 tilts 45°).
 - **`td-comp-architecture`: Geo Text COMP sizes in Python** ignore Text
   Bounding Box mode, and where `layoutText()` origins sit.
 - **`td-comp-architecture`: Geo Text COMP text sits in its layout box,**
