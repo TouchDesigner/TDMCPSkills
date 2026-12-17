@@ -14,8 +14,9 @@ versions are tracked in `VERSION` and the Claude plugin manifests.
 - **`td-comp-architecture`: Geo Text COMP baseline alignment** uses the last
   line of multi-line text, and how to anchor the first.
 - **`td-top-family`: a Cache TOP keeps the first image it reads in a frame.**
-- **`td-top-family`: Level and Luma Level TOP Brightness 1 and 2 multiply,**
-  though the docs say Brightness adds.
+- **`td-top-family`: Brightness multiplies** in the Level and Luma Level TOPs
+  (Brightness 1 and 2) and the Layer Mix TOP's layers, though the Level docs
+  say it adds and the Layer Mix docs don't say.
 - **`td-comp-architecture`: Geo Text COMP Lift Towards Camera's unit,** a
   thousandth of a world unit.
 - **`td-comp-architecture`: Geo Text COMP sizes in Python** ignore Text
