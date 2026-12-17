@@ -33,7 +33,8 @@ versions are tracked in `VERSION` and the Claude plugin manifests.
   - utility annotations are left out of `children` (find them with `includeUtility=True`);
   - `create()` ignores an annotation's name;
   - `enclosedOPs` / `enclosedBy` give box membership.
-- **`td-python-extension`:** `OP.id` lasts only for the session.
+- **`td-python-extension`:** `OP.id` lasts only for the session;
+  `Matrix.numpyArray()` is transposed.
 
 ## [1.4.5] - 2026-12-10
 
