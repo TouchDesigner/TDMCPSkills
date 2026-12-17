@@ -76,6 +76,7 @@ When two sub-COMPs have identical networks but different parameter values (e.g. 
 - Material pattern: `materialMAT → null_material`, reference as `./null_material`
 - For instancing: see `td-geometry-instancing` skill
 - **geotextCOMP multi-line baseline** — `aligny='baseline'` puts the *last* line's baseline at the anchor, whatever `alignymode` is; earlier lines stack upward. To anchor the first line, move the block down by `(lines - 1)` line heights: about `1.2 * fontsize * linespacing` each in the default font (2025.33550). [Report](https://forum.derivative.ca/t/geo-text-comp-vertical-align-inconsistency/1030881)
+- **geotextCOMP `lifttowardscam` is in thousandths of a world unit** — it moves the text `lift / 1000` units toward the camera, whatever the font size or camera distance. The docs give no unit (2025.33550)
 
 ## Pitfalls
 
