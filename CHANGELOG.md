@@ -17,7 +17,8 @@ versions are tracked in `VERSION` and the Claude plugin manifests.
   TOP from Python without a second cook, and watching a TOP's cooks cheaply.
   All checked on 2025.33550.
 - **`td-performance-check`: measuring on macOS.** Low Power Mode caps TD at
-  60 FPS, and `vmmap` pauses TD while `footprint` doesn't.
+  60 FPS, TD never runs faster than the display's refresh rate, and `vmmap`
+  pauses TD while `footprint` doesn't.
 - **`td-top-family`: `sample()` stalls the GPU;** use `numpyArray(delayed=True)`.
 
 ## [1.4.5] - 2026-12-10
