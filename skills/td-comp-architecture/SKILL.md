@@ -77,6 +77,8 @@ When two sub-COMPs have identical networks but different parameter values (e.g. 
 - For instancing: see `td-geometry-instancing` skill
 - **geotextCOMP multi-line baseline** — `aligny='baseline'` puts the *last* line's baseline at the anchor, whatever `alignymode` is; earlier lines stack upward. To anchor the first line, move the block down by `(lines - 1)` line heights: about `1.2 * fontsize * linespacing` each in the default font (2025.33550). [Report](https://forum.derivative.ca/t/geo-text-comp-vertical-align-inconsistency/1030881)
 - **geotextCOMP `lifttowardscam` is in thousandths of a world unit** — it moves the text `lift / 1000` units toward the camera, whatever the font size or camera distance. The docs give no unit (2025.33550)
+- **geotextCOMP Python sizes ignore `alignymode`** — `evalTextSize()`, `textHeight` and `layoutText()` return the font-metrics line box even with `alignymode='bbox'`. Nothing in Python reports the ink box (2025.33550)
+- **geotextCOMP `layoutText()` origins** — each is the bottom-left of the character's line box (the descender line), inside the COMP's own layout box (default 20 × 20), so they shift with `alignx`/`aligny`. With `aligny='center'` and `alignymode='metrics'`, the line box sits half a descent below true centre (2025.33550)
 
 ## Pitfalls
 

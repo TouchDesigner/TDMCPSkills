@@ -18,6 +18,8 @@ versions are tracked in `VERSION` and the Claude plugin manifests.
   the docs say it adds.
 - **`td-comp-architecture`: Geo Text COMP Lift Towards Camera's unit,** a
   thousandth of a world unit.
+- **`td-comp-architecture`: Geo Text COMP sizes in Python** ignore Text
+  Bounding Box mode, and where `layoutText()` origins sit.
   All checked on 2025.33550.
 
 ## [1.4.5] - 2026-12-10
