@@ -15,7 +15,8 @@ versions are tracked in `VERSION` and the Claude plugin manifests.
   `minblobsize` and `maxblobsize` filter, that `maxmovedistance` and
   `deletedist` aren't aspect-corrected, that `revivedistance` is compared
   against the squared distance, that `revivearea` is a plain difference of
-  areas, and that the TOP must cook every frame to see a blob go missing.
+  areas, that `deletenearbytol` is an area ratio, and that the TOP must cook
+  every frame to see a blob go missing.
 
 ## [1.4.5] - 2026-12-10
 
