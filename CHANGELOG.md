@@ -17,6 +17,8 @@ versions are tracked in `VERSION` and the Claude plugin manifests.
 - **`td-top-family`: Brightness multiplies** in the Level and Luma Level TOPs
   (Brightness 1 and 2) and the Layer Mix TOP's layers, though the Level docs
   say it adds and the Layer Mix docs don't say.
+- **`td-top-family`: a TOP's Resolution is used by Fit and Limit Resolution**
+  too, though its docs say Custom Resolution only.
 - **`td-comp-architecture`: Geo Text COMP Lift Towards Camera's unit,** a
   thousandth of a world unit.
 - **`td-comp-architecture`: Geo Text COMP Skew's unit,** a shear factor about
