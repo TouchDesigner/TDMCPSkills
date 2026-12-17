@@ -66,7 +66,7 @@ Use `inspect_values` to check runtime state. TOPs: `sample_grid=8` for stats + g
 
 On macOS (verified 2025.33550):
 - **Low Power Mode caps TD at 60 FPS** — check it before blaming the network for a 60 FPS ceiling
-- **TD is capped at the display's refresh rate** — in the editor and in Perform Mode, even with the Window COMP's V-Sync Mode set to Disabled (115–121 FPS on a 120 Hz display). Compare cook times, not FPS, above that rate
+- **TD is capped at the display's refresh rate** — in the editor, and in Perform Mode whenever the window shows new content, with the Window COMP's V-Sync Mode Enabled or Disabled (about 120 FPS on a 120 Hz display). An unchanging Perform window runs faster. Compare cook times, not FPS, above that rate
 - **Measure memory with `footprint -p <pid>`** — it doesn't pause TD. `vmmap` suspends the process while it runs, dropping TD to about 1 FPS and skewing any speed test running at the same time
 
 ## Cooking Rules
