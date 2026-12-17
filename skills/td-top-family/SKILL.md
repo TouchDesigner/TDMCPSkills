@@ -47,6 +47,7 @@ End every TOP chain with a `nullTOP`. Set `viewer=true` on important outputs.
 
 ## Pitfalls
 
+- **`sample()` stalls the GPU** — whenever the TOP has an update queued (every frame, if it cooks every frame), and has no delayed option. In code that runs every frame, use `numpyArray(delayed=True)` (previous call's result, `None` the first time). See `td-performance-check` → Skipping Cooks
 - **8-bit clamps data** — default format clamps to [0,1], use rgba32float for data
 - **compositeTOP input order** — input 0 = foreground (on top), input 1 = background. Opposite of Photoshop
 - **feedbackTOP format mismatch** — must match chain, mismatched = silent data corruption
