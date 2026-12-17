@@ -21,14 +21,17 @@ Every COMP that others reference should have a `parentshortcut`. Set on the COMP
 - Depth-independent — `parent.Project` works from any nesting level
 - Refactor-safe — reparenting doesn't break references
 - Always prefer over `../../` or `parent(2)`
+- **Ancestors only** — `parent.Shortcut` searches the referring op's ancestors, never the op itself. On a COMP's own parameters use `me`, not its own shortcut
 
 ## In/Out Operators
 
 COMPs use in/out ops to define their boundaries:
-- `inTOP`/`outTOP`, `inCHOP`/`outCHOP`, `inSOP`/`outSOP`, `inDAT`/`outDAT`
+- `inTOP`/`outTOP`, `inCHOP`/`outCHOP`, `inSOP`/`outSOP`, `inDAT`/`outDAT`, `inPOP`/`outPOP`, `inMAT`/`outMAT`
 - `in*` receives data from external wires into the COMP
 - `out*` sends data out of the COMP
 - **Create the in* op before wiring** — a fresh baseCOMP has no input connectors until an in* op exists inside
+- **Connector order** — alphanumeric by in\*/out\* op name, one sequence across all families (an `inCHOP` named `in_c` comes before an `inTOP` named `in_t`). Node position and creation order are ignored; renaming re-orders. Set `connectorder` (default 0, lowest first) to fix an order regardless of names
+- **Which op is behind a connector** — `comp.inputConnectors[i].inOP`, `comp.outputConnectors[i].outOP`. Verify order with `[c.inOP.name for c in comp.inputConnectors]`
 - **Default input** — wire a default source to any in\* operator's input 0. When nothing is connected externally to the parent COMP, the in\* outputs this default instead. Works for all in\* types (inTOP, inCHOP, inSOP, inDAT)
 
 ## Custom Parameters
@@ -38,6 +41,7 @@ Use `edit_custom_parameters` tool — `add`, `edit`, `delete`, `sort`, `rename`,
 - `enableExpr` — grey out conditionally: `par.enableExpr = 'me.par.SomeToggle'`
 - `startSection` — visual divider above a parameter
 - **Pulse from Python**: `comp.par.PulseName.pulse()`, not `comp.pulse('PulseName')`
+- **Is a group at default?** — `ParGroup.isDefault` is documented but missing (2025.33230, 2025.33500, 2025.33550); use `all(p.isDefault for p in group)`
 
 ## State Output Pattern
 
@@ -83,4 +87,5 @@ When two sub-COMPs have identical networks but different parameter values (e.g. 
 - **Forgetting reinitextensions** — edited extension code doesn't reload automatically
 - **Editing clone-controlled internals** — changes silently revert, customize via external ops only
 - **Relative paths across COMPs** — use parent shortcuts instead
+- **`iop` paths resolve from the COMP's parent** — `iop0op = 'c1'` finds a sibling of the COMP; a child of the COMP needs `./c1`
 - **Custom par naming** — uppercase first letter, then lowercase + digits only. `Campadding` not `camPadding` or `CAMpadding`
