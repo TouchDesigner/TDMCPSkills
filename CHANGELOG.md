@@ -18,7 +18,9 @@ versions are tracked in `VERSION` and the Claude plugin manifests.
   Parameter Execute callbacks that don't fire, synced files shared by a copied
   COMP, the BOM in synced files and delayed runs on a paused timeline
   (`td-dat-family`); parameter equality (`td-python-extension`); full paths
-  after a rename (`td-general`); letter ranges in patterns (`td-chop-family`).
+  after a rename (`td-general`); letter ranges in patterns (`td-chop-family`);
+  pulse parameters following expressions and clearing `bindExpr`
+  (`td-comp-architecture`).
 
 ## [1.4.5] - 2026-12-10
 
