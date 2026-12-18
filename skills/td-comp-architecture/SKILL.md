@@ -37,6 +37,7 @@ Use `edit_custom_parameters` tool — `add`, `edit`, `delete`, `sort`, `rename`,
 
 - `enableExpr` — grey out conditionally: `par.enableExpr = 'me.par.SomeToggle'`
 - `startSection` — visual divider above a parameter
+- **No empty menu entries** — an empty string in `menuNames` or `menuLabels` raises `SystemError: error return without exception set`, on Menu and StrMenu pars. For a "nothing" choice use a word like `none` and convert it in code (verified 2025.33550). [Report](https://forum.derivative.ca/t/empty-menu-parameters-return-systemerror-error-return-without-exception-set/1032564)
 - **Pulse from Python**: `comp.par.PulseName.pulse()`, not `comp.pulse('PulseName')`
 
 ## State Output Pattern
