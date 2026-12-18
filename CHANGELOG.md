@@ -10,12 +10,13 @@ versions are tracked in `VERSION` and the Claude plugin manifests.
 
 ### Added
 - **MIDI In DAT findings.** `td-dat-family`: phantom rows after every incoming
-  SysEx (bug), and a new MIDI In DAT replaying its port's earlier messages
-  through `onReceiveMIDI`, with timestamp checks that filter out both. Checked
-  on 2025.33550.
-- **`midiinmapCHOP` doesn't follow edits to its map.** `td-chop-family`: a forced
-  cook picks up renamed channels and changed slider messages, but not a changed
-  button message. Checked on 2025.33550.
+  SysEx (bug), garbage rows with huge timestamps when several messages arrive in
+  one frame (bug), and a new MIDI In DAT replaying its port's earlier messages
+  through `onReceiveMIDI`, with timestamp checks that filter out all three.
+  Checked on 2025.33550.
+- **`midiinmapCHOP` channel names.** `td-chop-family`: only map rows named
+  `s<number>` or `b<number>` receive input; other names make channels that never
+  change. Checked on 2025.33550.
 - **Menus refuse empty entries.** `td-comp-architecture`: an empty string in
   `menuNames` or `menuLabels` raises `SystemError`. Checked on 2025.33550.
 
