@@ -99,3 +99,9 @@ The MIDI Device Mapper dialog stores everything in `/local/midi`, saved with the
 - Names must be `s<number>` / `b<number>` (see SKILL.md Pitfalls)
 - An open dialog only lists a new map after `op('/ui/dialogs/dialog_mapper/device_list/eval2').cook(force=True)`; the dialog exists only once opened (`ui.openMIDIDeviceMapper()`)
 - Built-in maps are at `/sys/devices/midi/*`
+
+# MIDI Out and Testing over IAC (verified 2025.33550, macOS)
+
+- `midioutCHOP` **Automatic Note Off** (`autonoteoff`) defaults to `end`: every MIDI Out CHOP sends All Notes Off (CC 123) on all 16 channels when the timeline stops. Set `none` to stop it
+- On a loopback port (IAC) those come back as input. A learner or logger reading the same port should skip CC 120–127 (channel mode messages)
+- The IAC driver itself turns a velocity-0 Note On (`90 3c 00`) into `80 3c 40`; hardware's `90 nn 00` reaches TD unchanged

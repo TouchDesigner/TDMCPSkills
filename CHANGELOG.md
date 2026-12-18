@@ -20,6 +20,10 @@ versions are tracked in `VERSION` and the Claude plugin manifests.
 - **MIDI Device Mapper maps from Python.** `td-chop-family`: where maps live
   in `/local/midi`, the message syntax, and refreshing the dialog. `td-dat-family`:
   a `midiinDAT` makes its own docked callbacks DAT. Checked on 2025.33550.
+- **More MIDI and Parameter Execute findings.** `td-dat-family`: Parameter
+  Execute `val` types (Toggle `'on'`/`'off'`, Int as float) and callback timing;
+  a MIDI In DAT reading itself warns harmlessly. `td-chop-family` reference: MIDI
+  Out's Automatic Note Off and testing over IAC. Checked on 2025.33550.
 - **Menus refuse empty entries.** `td-comp-architecture`: an empty string in
   `menuNames` or `menuLabels` raises `SystemError`. Checked on 2025.33550.
 
