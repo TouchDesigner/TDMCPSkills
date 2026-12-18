@@ -8,6 +8,12 @@ versions are tracked in `VERSION` and the Claude plugin manifests.
 
 ## [Unreleased]
 
+### Added
+- **MIDI In DAT findings.** `td-dat-family`: phantom rows after every incoming
+  SysEx (bug), and a new MIDI In DAT replaying its port's earlier messages
+  through `onReceiveMIDI`, with timestamp checks that filter out both. Checked
+  on 2025.33550.
+
 ## [1.4.5] - 2026-12-10
 
 ### Changed
