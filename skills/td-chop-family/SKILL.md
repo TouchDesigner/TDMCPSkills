@@ -19,6 +19,7 @@ Build CHOP chains for audio, animation, LFOs, and data-driven parameter control.
 - `noiseCHOP` — smooth random (types: sparse, harmonic, random — check `get_help`)
 - `audiodevinCHOP` — audio input
 - `oscCHOP`, `midiinCHOP` — external data
+- `midiinmapCHOP` — MIDI by Device Mapper name (`s1`, `b1`). Building a map in Python: see `reference.md`
 - `animationCHOP` — keyframed curves
 - `timerCHOP` — timed sequences, state machine (see `reference.md`)
 - `constantCHOP` — fixed values. Sequence pars: `const0name`/`const0value`, `const1name`/`const1value`, etc.

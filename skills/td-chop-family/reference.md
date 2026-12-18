@@ -87,3 +87,15 @@ countCHOP `offtoon` menu values: `inc`/`dec`/`reset` (not `countup`/`countdown`)
 - Use selectCHOP `chop` param pointing at null_state to avoid backward wires. Wire selectCHOP → feedbackCHOP → chain → null_state
 - CHOPs without wire outputs don't cook (demand-driven). Add nullCHOP downstream to force recooking
 - triggerCHOP won't re-fire when input stays above threshold. Use chopexecuteDAT onOffToOn for reliable event detection from CHOP transitions
+
+# MIDI Device Mapper Maps (verified 2025.33550)
+
+The MIDI Device Mapper dialog stores everything in `/local/midi`, saved with the .toe:
+
+- `device` table — columns `id, indevice, outdevice, definition, channel`. `definition` is the map COMP's path; `midiinmapCHOP.par.id` picks the row
+- A map is a copy of `/local/midi/template` in `/local/midi/userdevices` (the dialog's Add Device does just this). Fill its `sliders` (`name, message`) and `buttons` (`name, on, off`) tables; `attributes` row `name` holds the map's name
+- Messages are hex bytes: `b? 07 --`. `?` = the device row's `channel` (1–16); a literal nibble (`b2 07 --`) maps one channel when a device spans several. `--` = any value; sliders scale it to 0–1
+- Buttons: `9? 3c --` on, `8? 3c --` off. A blank off cell makes a one-sample pulse
+- Names must be `s<number>` / `b<number>` (see SKILL.md Pitfalls)
+- An open dialog only lists a new map after `op('/ui/dialogs/dialog_mapper/device_list/eval2').cook(force=True)`; the dialog exists only once opened (`ui.openMIDIDeviceMapper()`)
+- Built-in maps are at `/sys/devices/midi/*`
