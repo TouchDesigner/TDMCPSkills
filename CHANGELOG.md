@@ -16,11 +16,11 @@ versions are tracked in `VERSION` and the Claude plugin manifests.
   detecting block-count changes. Checked on 2025.33550.
 - **Findings in other skills,** each marked with the build it was checked on:
   Parameter Execute callbacks that don't fire, synced files shared by a copied
-  COMP, the BOM in synced files and delayed runs on a paused timeline
-  (`td-dat-family`); parameter equality (`td-python-extension`); full paths
-  after a rename (`td-general`); letter ranges in patterns (`td-chop-family`);
-  pulse parameters following expressions and clearing `bindExpr`
-  (`td-comp-architecture`).
+  COMP, the BOM in synced files, Python's ASCII default for file I/O on macOS
+  and delayed runs on a paused timeline (`td-dat-family`); parameter equality
+  (`td-python-extension`); full paths after a rename (`td-general`); letter
+  ranges in patterns (`td-chop-family`); pulse parameters following
+  expressions and clearing `bindExpr` (`td-comp-architecture`).
 
 ## [1.4.5] - 2026-12-10
 

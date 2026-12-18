@@ -120,6 +120,7 @@ Example: `/project1/MyEffect/scripts/helper` → `code/py/MyEffect/scripts/helpe
 
 - **Copied COMP, same file** — a copy's synced DATs point at the original's files, so editing the copy overwrites the file and the original DAT. Set `syncfile=False` on the copy's DATs first (verified 2025.33550)
 - **BOM in synced files** — TD writes a UTF-8 BOM when the text has non-ASCII characters. Read with `encoding='utf-8-sig'` (verified 2025.33550)
+- **Python file I/O defaults to ASCII on macOS** — TD's Python has preferred encoding `US-ASCII`, so `open()`, `Path.read_text()` and `subprocess.run(text=True)` raise on non-ASCII text. Always pass `encoding='utf-8'` (`'utf-8-sig'` for TD's synced files). DAT file loading and `dat.save()` use UTF-8 (verified 2025.33550). [Report](https://forum.derivative.ca/t/python-inside-touchdesigner-defaults-to-ascii/1032465)
 - **Delayed runs wait on a paused timeline** — `run(..., delayFrames=n)` counts root timeline frames. Step it with `op('/').time.frame += 1` (verified 2025.33550)
 - **Language not set** — textDAT defaults to `plain`, no syntax highlighting or error checking
 - **Using textDAT for tables** — use tableDAT for row/column data
