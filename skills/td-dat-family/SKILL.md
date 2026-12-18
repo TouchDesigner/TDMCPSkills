@@ -41,8 +41,8 @@ Routes parameter changes to handlers. Standard setup:
 
 Key callbacks:
 ```python
-def onValueChange(par, prev):  # par value changed
-def onPulse(par):              # pulse par triggered
+def onValueChange(par, val, prev):  # par value changed
+def onPulse(par):                   # pulse par triggered
 ```
 
 ### chopexecuteDAT

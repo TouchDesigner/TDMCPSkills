@@ -83,3 +83,4 @@ Use `inspect_values(path, include_samples=true)` to read full sample arrays from
 - **CHOP reference syntax** — use `op('path')['channelname']` not `op('path').chan('name')`
 - **Rate mismatch** — different CHOPs may run at different sample rates, use resampleCHOP
 - **scriptCHOP exec() scope** — `exec(op('dat').text)` in TD Python: nested functions can't access file-scope variables. Use flat loop structure or inline all logic in main loop body
+- **midiinmapCHOP doesn't follow map edits** — editing a Device Mapper map's `sliders` or `buttons` table doesn't update it. `cook(force=True)` picks up renamed channels and changed slider messages, but a button whose message changed still ignored the new message, even in a new midiinmapCHOP. Test a button after changing its message (2025.33550)

@@ -13,6 +13,16 @@ versions are tracked in `VERSION` and the Claude plugin manifests.
   SysEx (bug), and a new MIDI In DAT replaying its port's earlier messages
   through `onReceiveMIDI`, with timestamp checks that filter out both. Checked
   on 2025.33550.
+- **`midiinmapCHOP` doesn't follow edits to its map.** `td-chop-family`: a forced
+  cook picks up renamed channels and changed slider messages, but not a changed
+  button message. Checked on 2025.33550.
+- **Menus refuse empty entries.** `td-comp-architecture`: an empty string in
+  `menuNames` or `menuLabels` raises `SystemError`. Checked on 2025.33550.
+
+### Fixed
+- **Parameter Execute DAT callback signature.** `td-dat-family` and
+  `td-python-extension`'s reference showed `onValueChange(par, prev)`; it is
+  `onValueChange(par, val, prev)`.
 
 ## [1.4.5] - 2026-12-10
 
