@@ -41,12 +41,12 @@ Routes parameter changes to handlers. Standard setup:
 
 Key callbacks:
 ```python
-def onValueChange(par, val, prev):  # par value changed
-def onPulse(par):                   # pulse par triggered
+def onValueChange(par, prev):  # par value changed
+def onPulse(par):              # pulse par triggered
 ```
 
 - **Runs after the script that set the par** — and after ops the par drives (e.g. an `active` expression) have cooked and run their own callbacks. State set here comes too late for them (verified 2025.33550)
-- **`val`/`prev` aren't typed** — a Toggle gives the strings `'on'`/`'off'` (`'off'` is truthy), an Int gives a float. Use `par.eval()` (verified 2025.33550)
+- **Use the 2-argument `onValueChange(par, prev)`** (TD's template) and `par.eval()`. TD still calls the older `(par, val, prev)`, but there a Toggle's `val`/`prev` are the strings `'on'`/`'off'` (`'off'` is truthy). An Int's `prev` is a float in both forms (verified 2025.33550)
 
 ### chopexecuteDAT
 Fires when CHOP values change. Useful for event-driven responses to data.

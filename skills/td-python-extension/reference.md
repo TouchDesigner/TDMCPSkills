@@ -34,7 +34,7 @@ def onParPulse(self, par):              # pulse par triggered
 
 Works for any extension — routes to all extensions on the COMP:
 ```python
-def onValueChange(par, val, prev):
+def onValueChange(par, prev):
     for ext in par.owner.extensions:
         if hasattr(ext, 'onParValueChange'):
             ext.onParValueChange(par, prev)
