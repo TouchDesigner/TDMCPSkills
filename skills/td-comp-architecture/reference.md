@@ -14,7 +14,7 @@ Several of these are bugs: [Report](https://forum.derivative.ca/t/custom-paramet
   4. Rename the new block's groups: `group.name = 'Field'`
 - **`blockSize` takes whatever follows** — it absorbs the next N parameters on the page, related or not, and clamps to the number that exist. Add all the sequence's fields, set `blockSize` to exactly that count, then add other parameters
 - **Don't insert inside a sequence** — a parameter whose `order` falls between the header and the first block dissolves the sequence (`blockSize` and `numBlocks` become 0); inside a lone block it splits the block. Recover by destroying the inserted parameter, not by setting `blockSize` again
-- **Block names aren't unique or reused** — a custom sequence has no block-name parameter until the block has a `Blockname` field (`seq.blockName` is `None` before). New blocks get `name0`, `name1`, …; a destroyed block's name isn't reused, and `insertBlock()` can repeat an existing name. Set names yourself if they must be unique
+- **Block names aren't unique or reused** — a custom sequence has no block-name parameter until the block has a `Blockname` field (`seq.blockName` is `None` before). New blocks get the highest number + 1 (`name0`, `name1`, …), so a destroyed block's name isn't reused. `insertBlock(0)` is the exception: it repeats the highest existing name. Set the name yourself after inserting at 0. [Report](https://forum.derivative.ca/t/custom-parameter-sequence-bugs/1030914)
 
 ## Page references
 
@@ -31,7 +31,7 @@ Several of these are bugs: [Report](https://forum.derivative.ca/t/custom-paramet
 
 - **Block menu + explicit default → textport error per new block** — a sequence-block menu with a `menuSource` and a set `default` prints `tdError: Custom menu parameter expected` (textport only, not `scriptErrors()`) for each block added, by + or `numBlocks`. Clear it with `par.default = ''`; it then reads as the menu's first entry. [Report](https://forum.derivative.ca/t/sequence-block-default-textport-error/1031442)
 - **Set a menu source after what it reads exists** — one that reads `me.seq.X` errors if set before `X` is appended
-- **An unresolved menu source is slow and silent** — each `eval()` takes ~7 µs instead of ~0.3 µs, and a par that already had items (a copy) keeps showing them, so nothing looks wrong. Check every `menuSource` resolves after moving or copying pars
+- **An unresolved menu source is slow** — each `eval()` takes ~7 µs instead of ~0.3 µs, and the menu keeps its old items (or shows `name1`, `name2`, …). It's a script error: the node shows an error marker and `comp.scriptErrors()` lists it, but `errors()` stays empty. Fixing the source doesn't clear it; call `comp.clearScriptErrors()`
 
 ## `me.curPar`
 
