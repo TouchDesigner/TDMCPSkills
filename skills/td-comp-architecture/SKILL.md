@@ -35,9 +35,12 @@ COMPs use in/out ops to define their boundaries:
 
 Use `edit_custom_parameters` tool — `add`, `edit`, `delete`, `sort`, `rename`, `delete_page`. Name = code identifier, Label = human-readable display. Custom pars persist in .tox — never create via init scripts.
 
+- **Sequences, copying pars, menu sources, `me.curPar`, layout limits** — read `reference.md` before building or copying custom parameters in Python
 - `enableExpr` — grey out conditionally: `par.enableExpr = 'me.par.SomeToggle'`
 - `startSection` — visual divider above a parameter
 - **Pulse from Python**: `comp.par.PulseName.pulse()`, not `comp.pulse('PulseName')`
+- **Pulse pars follow expressions** — a pulse par in expression mode fires once when its expression goes from off to on, on the same frame, e.g. `start = parent().par.Go` (2025.33550)
+- **Clearing `bindExpr` leaves constant mode** — `par.bindExpr = ''` sets the mode to constant even if the par was in expression mode before the bind. Clear the bind first, then set `expr` and `mode` (2025.33550)
 
 ## State Output Pattern
 
