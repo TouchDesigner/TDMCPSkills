@@ -27,6 +27,11 @@ versions are tracked in `VERSION` and the Claude plugin manifests.
   Bounding Box mode, and where `layoutText()` origins sit.
 - **`td-comp-architecture`: Geo Text COMP text sits in its layout box,**
   centred at (10, 10) by default rather than at the origin.
+- **`td-top-family`: a Ramp TOP's colour outside its keys** blends towards
+  the key at the other end, whatever Extend Left / Right say; add keys at 0
+  and 1.
+- **`td-top-family`: a new Table DAT starts with one empty row,** which puts
+  a ramp's header in row 1.
   All checked on 2025.33550.
 
 ## [1.4.5] - 2026-12-10
