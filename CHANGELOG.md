@@ -8,6 +8,15 @@ versions are tracked in `VERSION` and the Claude plugin manifests.
 
 ## [Unreleased]
 
+### Added
+- **`td-pop-family`: Proximity POP's Remove Unused Points does nothing with one
+  input** (build 2025.33550, linked to the forum report), with a GLSL way to
+  find the connected points.
+
+### Fixed
+- **`td-pop-family` reference: `proximityPOP`** connects points within a
+  distance range; it was described as finding the closest point on input 2.
+
 ## [1.4.5] - 2026-12-10
 
 ### Changed

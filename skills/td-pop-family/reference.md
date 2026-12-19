@@ -105,7 +105,7 @@
 ## Spatial
 
 - `neighborPOP` — GPU spatial hash, adds Nebr/NumNebrs
-- `proximityPOP` — closest point on input 2
+- `proximityPOP` — 2-point line prims between points within `mindist`..`maxdist` (`maxlinesperpoint`, `duplines`). With input 2: lines between input 2's points and input 1's (`origin` picks the start), or (`output=points`) point prims of input 1's points in range. Input prims are not passed through
 - `rayPOP` — cast rays onto input 2 (hit pos, normal, distance)
 - `fieldPOP` — Weight (0-1) by distance to shape. `specpop` = data POP (1 point = 1 field instance, NOT a shape generator)
 - `lookuptexturePOP` — sample TOP at point positions. **Defaults**: `lookupindexattr0/1` = `P(0)`/`P(1)` (world position). Set to `Tex(0)`/`Tex(1)` when sampling by UV
