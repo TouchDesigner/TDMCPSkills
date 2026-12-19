@@ -40,6 +40,7 @@ Routes parameter changes to handlers. Standard setup:
 - **Fires NEXT cook** — a pulse handled here is observable the following tick; same-tick reads of the result miss it
 - **No re-entry** — a par set inside the callback fires no second callback; finish the work in the first (verified 2025.33550)
 - **Same op, new path = no callback** — changing an OP par from `./a` to `a`'s full path is not a value change (verified 2025.33550)
+- **New COMP, same script = no callback** — after `copy()` or `loadTox()`, pulses and value changes made in the same script reach no Parameter Execute DAT inside the new COMP, with no error. `create()` is fine. Make the changes a frame later with `run(..., delayFrames=1)` (verified 2025.33550). [Report](https://forum.derivative.ca/t/parameter-execute-dat-missing-script-changes/1032598)
 
 Key callbacks:
 ```python
@@ -119,8 +120,10 @@ Example: `/project1/MyEffect/scripts/helper` → `code/py/MyEffect/scripts/helpe
 ## Pitfalls
 
 - **Copied COMP, same file** — a copy's synced DATs point at the original's files, so editing the copy overwrites the file and the original DAT. Set `syncfile=False` on the copy's DATs first (verified 2025.33550)
+- **Synced DATs in a shared `.tox`** — `file` paths resolve from the loading project's `project.folder`, not the `.tox`. A missing file leaves the DAT's embedded text; the DAT's next text change writes the file, folders included; an existing file replaces the DAT's text, so an old copy undoes a newer `.tox` (verified 2025.33550)
 - **BOM in synced files** — TD writes a UTF-8 BOM when the text has non-ASCII characters. Read with `encoding='utf-8-sig'` (verified 2025.33550)
 - **Python file I/O defaults to ASCII on macOS** — TD's Python has preferred encoding `US-ASCII`, so `open()`, `Path.read_text()` and `subprocess.run(text=True)` raise on non-ASCII text. Always pass `encoding='utf-8'` (`'utf-8-sig'` for TD's synced files). DAT file loading and `dat.save()` use UTF-8 (verified 2025.33550). [Report](https://forum.derivative.ca/t/python-inside-touchdesigner-defaults-to-ascii/1032465)
+- **`https://` from Python fails on macOS** — TD's OpenSSL looks for certificates on Derivative's build machine, so the default context trusts nothing and `urlopen` raises `CERTIFICATE_VERIFY_FAILED`. Pass `context=ssl.create_default_context(cafile=certifi.where())`; `certifi` ships with TD (verified 2025.33550). [Report](https://forum.derivative.ca/t/default-python-ssl-context-does-not-verifiy-certificates-correctly/1032597)
 - **Delayed runs wait on a paused timeline** — `run(..., delayFrames=n)` counts root timeline frames. Step it with `op('/').time.frame += 1` (verified 2025.33550)
 - **Language not set** — textDAT defaults to `plain`, no syntax highlighting or error checking
 - **Using textDAT for tables** — use tableDAT for row/column data
