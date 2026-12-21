@@ -12,7 +12,7 @@ When each output buffer is declared (2025.33550):
 
 ## Output Attributes
 
-- **Create Attribs** — a new attribute (class, name, type) is writable as `oTDPoint_`/`oTDPrim_`/`oTDVert_` without being listed in the output attributes, and point and primitive ones are readable downstream (2025.33550, Initialize Output Attributes on or off)
+- **Create Attribs** — a new attribute (class, name, type) is writable as `oTDPoint_`/`oTDPrim_`/`oTDVert_` and readable downstream without being listed in the output attributes (2025.33550, Initialize Output Attributes on or off)
 - **Output Attributes** (`ptoutputattrs`/`primoutputattrs`/`vertoutputattrs`) — needed to write an attribute the input already has (e.g. `P`): unlisted, the shader fails to compile
 - Listing a created attribute too does no harm
 
