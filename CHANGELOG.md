@@ -17,7 +17,8 @@ versions are tracked in `VERSION` and the Claude plugin manifests.
 - **`td-glsl-shaders` `glsladvancedPOP.md`: when output buffers are declared**
   (tested on 2025.33550): `oTDPoint_*` always; `oTDPrim_*`/`oTDVert_*` when any
   primitives are allocated; `I[]` only with a Custom Max Triangles, even at 0. A created attribute doesn't need to be listed in the output attributes;
-  an input attribute does.
+  an input attribute does. The vertex soup fallback no longer suggests `I[]`
+  can be unavailable with Custom Max Triangles.
 
 ## [1.4.5] - 2026-12-10
 

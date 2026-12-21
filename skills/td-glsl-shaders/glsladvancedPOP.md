@@ -49,4 +49,4 @@ For iterative processing (cut→cache→cut again), use `cachePOP → nullPOP (l
 
 - **Create Attribs name conflict** — if input data has an attribute with the same name as a Create Attribs entry, compilation fails (`AttPrimData1: nameless block contains a member that already has a name at global scope`). Use `attributePOP` with `deleteprim`/`deletepoint` to strip conflicting attrs before re-entry in feedback/cache loops
 - **`centroid`** — GLSL 4.60 reserved keyword
-- **Vertex soup fallback** — if `I[]` unavailable: `convertPOP`(deleteprims) + `primitivePOP`(set, triangles, all)
+- **Vertex soup fallback** — when not writing `I[]`: `convertPOP`(deleteprims) + `primitivePOP`(set, triangles, all). An undeclared `I[]` means `maxtrianglesmode` isn't Custom (see Buffer Allocation)
