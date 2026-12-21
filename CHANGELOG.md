@@ -20,7 +20,8 @@ versions are tracked in `VERSION` and the Claude plugin manifests.
   settings that avoid Automatic Number of Passes. Reference: `delaunayPOP`.
 - **`td-pop-family`: Delete POP on input with primitives** keeps only points a
   primitive uses, and its Keep operation keeps every primitive touching a kept
-  point; how to select points exactly.
+  point (build 2025.33550, linked to the forum docs request); how to select
+  points exactly.
 
 ### Fixed
 - **`td-pop-family` reference: `proximityPOP`** connects points within a
