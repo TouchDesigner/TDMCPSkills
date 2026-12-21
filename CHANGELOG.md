@@ -12,6 +12,12 @@ versions are tracked in `VERSION` and the Claude plugin manifests.
 - **`td-pop-family`: Proximity POP's Remove Unused Points does nothing with one
   input** (build 2025.33550, linked to the forum report), with a GLSL way to
   find the connected points.
+- **`td-pop-family`: Proximity POP outputs some lines twice** (build
+  2025.33550, linked to the forum report): which Duplicate Lines settings
+  remove them, and a GLSL way to remove them with two inputs.
+- **`td-pop-family`: Delaunay POP leaves points out of the triangulation at
+  many point counts** (build 2025.33550, linked to the forum report), and pass
+  settings that avoid Automatic Number of Passes. Reference: `delaunayPOP`.
 
 ### Fixed
 - **`td-pop-family` reference: `proximityPOP`** connects points within a

@@ -123,6 +123,7 @@
 
 - `primitivePOP` — add/remove primitives
 - `convertPOP` — between tri/quad/line/point
+- `delaunayPOP` — 2D Delaunay triangles in XY (`flatten` sets z to 0); keeps point attributes. Not in the operator help yet; see SKILL.md pitfalls
 - `extrudePOP` / `subdividePOP` / `facetPOP` / `polygonizePOP`
 
 ## Flow Control
