@@ -4,17 +4,17 @@ Multi-class read/write compute shader. Use for simultaneous point/vert/prim writ
 
 ## Buffer Allocation
 
-SSBOs only exist when max allocation > 0:
-- `oTDPoint_*[]` — needs `maxpointsmode`=custom, `maxpoints`>0
-- `oTDPrim_*[]`, `oTDVert_*[]`, `I[]` — needs `maxtrianglesmode`=custom, `maxtriangles`>0
-- **"Undeclared identifier" = check allocation is non-zero** (expressions may not evaluate if input isn't connected yet)
+When each output buffer is declared (2025.33550):
+- `oTDPoint_*[]` — always, with `maxpointsmode` From Input or Custom, even at 0 points
+- `oTDPrim_*[]`, `oTDVert_*[]` — only when some primitives are allocated: input primitives (From Input) or a Custom Max of any type > 0 (triangles, lines, point prims...). No input primitives with From Input, or Custom 0 with nothing else, fails to compile
+- `I[]` — only when `maxtrianglesmode` is Custom, even at 0. From Input fails to compile, even when the input has triangles
+- **"Undeclared identifier" / "Compile failed" = check these modes and counts** (expressions may not evaluate if input isn't connected yet)
 
 ## Output Attributes
 
-Both required for custom attributes — missing either one causes "undeclared identifier" or missing `TDIn` accessors downstream:
-- **Create Attribs** — defines storage (class, name, type)
-- **Output Attributes** (`ptoutputattrs`/`primoutputattrs`/`vertoutputattrs`) — enables SSBO for writing AND enables `TDIn` accessor generation on downstream operators
-- **Rule**: always add custom attributes to BOTH Create Attribs AND the matching output attributes parameter. A prim Create Attrib needs `primoutputattrs`, a point Create Attrib needs `ptoutputattrs`
+- **Create Attribs** — a new attribute (class, name, type) is writable as `oTDPoint_`/`oTDPrim_`/`oTDVert_` without being listed in the output attributes, and point and primitive ones are readable downstream (2025.33550, Initialize Output Attributes on or off)
+- **Output Attributes** (`ptoutputattrs`/`primoutputattrs`/`vertoutputattrs`) — needed to write an attribute the input already has (e.g. `P`): unlisted, the shader fails to compile
+- Listing a created attribute too does no harm
 
 ## Output Count Control
 
@@ -24,7 +24,7 @@ Output more points/triangles than input: `maxpointsmode`=custom + `topoinfo`=fro
 
 For output whose size the shader decides (e.g. triangles between near points). Checked on 2025.33550:
 - **Counter**: Create Attrib `attr0class=point`, custom name (e.g. `TriCount`), `attr0type=uint`; list it in `ptoutputattrs`; `outputaccess=readwrite` (atomics need it); `initoutputattrs=1` resets it to 0 every cook
-- **Budget**: `maxtrianglesmode=custom`, `maxtriangles` = the most the shader can write; `topoinfo=fromparams`, `trianglecountmode=set`, `initoutputprims=zero`. `custom` is what declares `I[]` (0 compiles); with `frominput` and no input triangles, a shader using `I[]` fails to compile
+- **Budget**: `maxtrianglesmode=custom`, `maxtriangles` = the most the shader can write; `topoinfo=fromparams`, `trianglecountmode=set`, `initoutputprims=zero`. `custom` is what declares `I[]` (see Buffer Allocation)
 - **Shader**: `uint slot = atomicAdd(oTDPoint_TriCount[0], 1u); if (slot < budget) { I[3*slot] = a; I[3*slot+1] = b; I[3*slot+2] = c; }`
 - **Real count**: `topologyPOP` after it, `topoinfo=fromattrs`, `topoinfopop` = the GLSL Advanced POP, `topoinfoclass=point`, `trianglecountmode=set`, `trianglecountattr=TriCount`, other count modes `zero`. The count stays on the GPU: no download, no stall
 - Past the budget the Topology POP caps at Max Triangles; with nothing written it outputs 0 primitives, no warnings

@@ -13,6 +13,12 @@ versions are tracked in `VERSION` and the Claude plugin manifests.
   the GPU**: an atomic counter attribute, a Max Triangles budget, and a Topology
   POP that takes the triangle count from the counter (build 2025.33550).
 
+### Fixed
+- **`td-glsl-shaders` `glsladvancedPOP.md`: when output buffers are declared**
+  (tested on 2025.33550): `oTDPoint_*` always; `oTDPrim_*`/`oTDVert_*` when any
+  primitives are allocated; `I[]` only with a Custom Max Triangles, even at 0. A created attribute doesn't need to be listed in the output attributes;
+  an input attribute does.
+
 ## [1.4.5] - 2026-12-10
 
 ### Changed
