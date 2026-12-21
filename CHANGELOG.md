@@ -8,6 +8,11 @@ versions are tracked in `VERSION` and the Claude plugin manifests.
 
 ## [Unreleased]
 
+### Added
+- **`td-glsl-shaders` `glsladvancedPOP.md`: output whose count is known only on
+  the GPU**: an atomic counter attribute, a Max Triangles budget, and a Topology
+  POP that takes the triangle count from the counter (build 2025.33550).
+
 ## [1.4.5] - 2026-12-10
 
 ### Changed

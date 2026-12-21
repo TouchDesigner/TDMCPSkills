@@ -20,6 +20,16 @@ Both required for custom attributes — missing either one causes "undeclared id
 
 Output more points/triangles than input: `maxpointsmode`=custom + `topoinfo`=fromparams + `pointcountmode`=set. Same for triangles.
 
+### Count known only on the GPU (atomic counter)
+
+For output whose size the shader decides (e.g. triangles between near points). Checked on 2025.33550:
+- **Counter**: Create Attrib `attr0class=point`, custom name (e.g. `TriCount`), `attr0type=uint`; list it in `ptoutputattrs`; `outputaccess=readwrite` (atomics need it); `initoutputattrs=1` resets it to 0 every cook
+- **Budget**: `maxtrianglesmode=custom`, `maxtriangles` = the most the shader can write; `topoinfo=fromparams`, `trianglecountmode=set`, `initoutputprims=zero`. `custom` is what declares `I[]` (0 compiles); with `frominput` and no input triangles, a shader using `I[]` fails to compile
+- **Shader**: `uint slot = atomicAdd(oTDPoint_TriCount[0], 1u); if (slot < budget) { I[3*slot] = a; I[3*slot+1] = b; I[3*slot+2] = c; }`
+- **Real count**: `topologyPOP` after it, `topoinfo=fromattrs`, `topoinfopop` = the GLSL Advanced POP, `topoinfoclass=point`, `trianglecountmode=set`, `trianglecountattr=TriCount`, other count modes `zero`. The count stays on the GPU: no download, no stall
+- Past the budget the Topology POP caps at Max Triangles; with nothing written it outputs 0 primitives, no warnings
+- Python can't read `I[]` directly: to check output, a `glslPOP` (`attrclass=vertex`) writes `TDInputPointIndex(0, TDIndex())` to a uint vertex attribute, read with `vertAttributes['Name'].vals()`
+
 ## Multi-Pass
 
 - `npasses`=N, `prevpassoutput`=true — pass N+1 reads pass N output
