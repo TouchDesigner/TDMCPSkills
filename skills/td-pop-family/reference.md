@@ -68,6 +68,8 @@
 - `n.numPrims()` / `n.numPoints()` — methods, not properties
 - `n.prims('AttrName', startIdx)` → AttribList of values from startIdx onward
 - `n.primAttributes` / `n.pointAttributes` — list available attribute objects
+- `n.numPrims(max=True, primType='triangles')` — allocated count of one type (`triangles`, `quads`, `lineStrips`, `lines`, `pointPrims`); cheap enough for parameter expressions such as bypass
+- Array attributes: `pointAttributes['Nebr'].vals()` gives one list per point; `.arraySize` is its length
 
 ## Generators
 
@@ -104,7 +106,7 @@
 
 ## Spatial
 
-- `neighborPOP` — GPU spatial hash, adds Nebr/NumNebrs
+- `neighborPOP` — GPU spatial hash, adds `Nebr` (uint array, length `maxneighbors`) and `NumNebrs`. With `distribution=closest` each list is exactly the `maxneighbors` nearest points within `maxdistance`, nearest first, never the point itself; unused slots hold 4294967295 (2025.33550, checked against brute force). In GLSL, `TDInPoint_Nebr(0, i, x)` / `TDInPoint_NumNebrs(0, i)` read any point's list
 - `proximityPOP` — 2-point line prims between points within `mindist`..`maxdist` (`maxlinesperpoint`, `duplines`). With input 2: lines between input 2's points and input 1's (`origin` picks the start), or (`output=points`) point prims of input 1's points in range. Input prims are not passed through
 - `rayPOP` — cast rays onto input 2 (hit pos, normal, distance)
 - `fieldPOP` — Weight (0-1) by distance to shape. `specpop` = data POP (1 point = 1 field instance, NOT a shape generator)
@@ -122,13 +124,14 @@
 ## Topology
 
 - `primitivePOP` — add/remove primitives
-- `convertPOP` — between tri/quad/line/point
+- `convertPOP` — between tri/quad/line/point. `linestripstolines` and `quadstotriangles` warn when the input has none ("No Line Strips in input", "No Quads in Input"); `deleteprims` and `topointprims` don't. `triangulatePOP` warns "No Line Strip in input" (with `triangulatequads=1`, "No Line Strip or Quad in input"). In chains that may get either, bypass by expression on `numPrims(max=True, primType=...)`
 - `delaunayPOP` — 2D Delaunay triangles in XY (`flatten` sets z to 0); keeps point attributes. Not in the operator help yet; see SKILL.md pitfalls
 - `extrudePOP` / `subdividePOP` / `facetPOP` / `polygonizePOP`
 
 ## Flow Control
 
 - `mergePOP` / `switchPOP` / `selectPOP` / `deletePOP` / `groupPOP` / `sortPOP` / `copyPOP` / `nullPOP` / `blendPOP`
+- **Hold a result**: `nullPOP` with `lock=True` keeps its points, attributes and primitives (index buffer included) while everything upstream changes, even the point count; `lock=False` picks up the live input again (2025.33550)
 
 ## GLSL
 

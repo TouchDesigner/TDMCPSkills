@@ -22,6 +22,14 @@ versions are tracked in `VERSION` and the Claude plugin manifests.
   primitive uses, and its Keep operation keeps every primitive touching a kept
   point (build 2025.33550, linked to the forum docs request); how to select
   points exactly.
+- **`td-pop-family`: an index pattern with an empty result selects everything**
+  in Group POP and Delete POP (build 2025.33550, linked to the forum report);
+  use an Attribute block when a selection can be empty.
+- **`td-pop-family` reference:** Neighbor POP's Closest lists (exact nearest
+  within Max Distance, nearest first, padding value, GLSL access); holding a
+  result with a locked Null POP; which Convert and Triangulate POP modes warn
+  when there is nothing to convert; `numPrims(max=True, primType=...)` and
+  array attribute values in Python.
 
 ### Fixed
 - **`td-pop-family` reference: `proximityPOP`** connects points within a
