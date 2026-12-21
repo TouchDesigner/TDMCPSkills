@@ -123,7 +123,7 @@
 
 ## Topology
 
-- `primitivePOP` — add/remove primitives
+- `primitivePOP` — add/remove primitives; `unusedpointsop=remove` drops points no primitive uses
 - `convertPOP` — between tri/quad/line/point. `linestripstolines` and `quadstotriangles` warn when the input has none ("No Line Strips in input", "No Quads in Input"); `deleteprims` and `topointprims` don't. `triangulatePOP` warns "No Line Strip in input" (with `triangulatequads=1`, "No Line Strip or Quad in input"). In chains that may get either, bypass by expression on `numPrims(max=True, primType=...)`
 - `delaunayPOP` — 2D Delaunay triangles in XY (`flatten` sets z to 0); keeps point attributes. Not in the operator help yet; see SKILL.md pitfalls
 - `extrudePOP` / `subdividePOP` / `facetPOP` / `polygonizePOP`

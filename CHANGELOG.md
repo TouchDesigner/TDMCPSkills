@@ -9,9 +9,9 @@ versions are tracked in `VERSION` and the Claude plugin manifests.
 ## [Unreleased]
 
 ### Added
-- **`td-pop-family`: Proximity POP's Remove Unused Points does nothing with one
-  input** (build 2025.33550, linked to the forum report), with a GLSL way to
-  find the connected points.
+- **`td-pop-family`: Proximity POP's Remove Unused Points needs two inputs**
+  (build 2025.33550, linked to the forum thread); with one, a Primitive POP
+  removes the unused points.
 - **`td-pop-family`: Proximity POP outputs some lines twice** (build
   2025.33550, linked to the forum report): which Duplicate Lines settings
   remove them, and a GLSL way to remove them with two inputs.
