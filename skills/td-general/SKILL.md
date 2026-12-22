@@ -79,12 +79,13 @@ Ambiguous intent → ask which applies before loading. Multi-domain builds → l
 ## Naming
 
 - `optype_purpose` — `null_output`, `cam_main`, `blur_edges`, `noise_background`
+- Keep wildcard patterns from catching helpers — Render TOP `geometry` = `geo_*` also renders a helper named `geo_measure`. Number the matched COMPs and match `geo_[0-9]*`, or give helpers another prefix
 - CamelCase parent shortcuts — `parent.Project`, `parent.FluidSim`
 - Never `../../` or `parent(2)` — use parent shortcuts
 
 ## Paths
 
-- Always relative, never absolute
+- Always relative, never absolute — renaming a COMP leaves full paths to its insides in OP pars dangling (verified 2025.33550)
 - **Sibling** — name only (`null_edges`)
 - **Child** — `./child_name`
 - **Cross-COMP** — parent shortcut (`parent.Project`)

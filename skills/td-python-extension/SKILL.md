@@ -137,6 +137,7 @@ Extension DAT and parameterexecuteDAT at X=-200 (left of origin). Main operator 
 
 ## Pitfalls
 
+- **`par1 == par2` compares values** — since 2025.30000, so does `par in list`. For identity use `par1.isSamePar(par2)` (verified 2025.33550)
 - **ext0object as expression** — must be constant-mode string, not expression
 - **ext0promote only promotes methods** — not attributes; use `@property` for data
 - **copyNumpyArray outside onCook** — stage data on extension, call from onCook only

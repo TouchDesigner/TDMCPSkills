@@ -8,6 +8,28 @@ versions are tracked in `VERSION` and the Claude plugin manifests.
 
 ## [Unreleased]
 
+### Added
+- **`td-comp-architecture` has a `reference.md` on custom parameters in Python:**
+  sequence bugs and pitfalls, block names, page references after sorting, what
+  `appendParGroup` doesn't copy, menu sources (including slow unresolved ones),
+  `me.curPar`, two crashes (`appendParGroup` from the same COMP, `fetch()` then
+  appending parameters), layout limits, and detecting block-count changes.
+  Checked on 2025.33550.
+- **Findings in other skills,** each marked with the build it was checked on:
+  Parameter Execute callbacks that don't fire (including after `copy()` and
+  `loadTox()`), synced files shared by a copied COMP or a shared `.tox`, the BOM
+  in synced files, Python's ASCII default for file I/O and failing `https://`
+  on macOS, and delayed runs on a paused timeline (`td-dat-family`); parameter equality
+  (`td-python-extension`); full paths after a rename and keeping wildcard
+  patterns from catching helper COMPs (`td-general`); letter ranges in patterns
+  (`td-chop-family`); pulse parameters following expressions and clearing
+  `bindExpr` (`td-comp-architecture`).
+
+### Changed
+- **`td-dat-family`: a Parameter Execute DAT that arrives by cloning** also misses
+  changes made in the same script, like one from `copy()` or `loadTox()` (build
+  2025.33550).
+
 ## [1.4.5] - 2026-12-10
 
 ### Changed
