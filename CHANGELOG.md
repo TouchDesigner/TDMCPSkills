@@ -27,6 +27,9 @@ versions are tracked in `VERSION` and the Claude plugin manifests.
   Out's Automatic Note Off and testing over IAC. Checked on 2025.33550.
 - **Menus refuse empty entries.** `td-comp-architecture`: an empty string in
   `menuNames` or `menuLabels` raises `SystemError`. Checked on 2025.33550.
+- **StrMenu values and operator names.** `td-comp-architecture`: a StrMenu keeps a
+  value its menu no longer lists, and `tdu.validName` (not `legalName`) makes safe
+  operator names. Checked on 2025.33550.
 
 ## [1.4.5] - 2026-12-10
 

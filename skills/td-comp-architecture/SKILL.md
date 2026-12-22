@@ -38,6 +38,8 @@ Use `edit_custom_parameters` tool — `add`, `edit`, `delete`, `sort`, `rename`,
 - `enableExpr` — grey out conditionally: `par.enableExpr = 'me.par.SomeToggle'`
 - `startSection` — visual divider above a parameter
 - **No empty menu entries** — an empty string in `menuNames` or `menuLabels` raises `SystemError: error return without exception set`, on Menu and StrMenu pars. For a "nothing" choice use a word like `none` and convert it in code (verified 2025.33550). [Report](https://forum.derivative.ca/t/empty-menu-parameters-return-systemerror-error-return-without-exception-set/1032564)
+- **StrMenu keeps a value its menu no longer lists** — changing `menuNames` leaves the old value in place, since a StrMenu accepts any text; a Menu par switches to an entry that is still listed. After rebuilding a StrMenu's entries, reset a value that is gone (verified 2025.33550).
+- **Use `tdu.validName` for operator names** — `tdu.legalName` keeps `/`, and `COMP.copy(op, name=...)` silently ignores a name containing one and uses a default name (verified 2025.33550).
 - **Pulse from Python**: `comp.par.PulseName.pulse()`, not `comp.pulse('PulseName')`
 
 ## State Output Pattern
