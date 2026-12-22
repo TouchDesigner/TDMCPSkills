@@ -30,7 +30,7 @@ Materials control how geometry appears when rendered by a renderTOP.
 Renders each point as a camera-facing square. Without this, points render as single pixels.
 
 - `pointsize` — sprite size in pixels (default 1)
-- `colormap` — optional TOP texture mapped onto each sprite
+- `colormap` — optional TOP texture mapped onto each sprite. With a 2D texture array, `Tex.w` is the layer number itself (0, 1, 2...), not 0-1 (2025.33550)
 - `alpha` — global opacity multiplier
 - `blending` — enable for transparency
 - `sizingmodel` — `constant/attenuate` or `attrib`. Attenuate scales with distance
@@ -76,4 +76,6 @@ Layout follows the GLSL DAT sandwich pattern (see `td-node-layout` skill). Load 
 - **pbrMAT reads vertex Tex, not point Tex** — glslPOP writes point attributes, but pbrMAT samples `basecolormap` from vertex Tex coords. Use `attributeconvertPOP` (`convertop=pointtovert`) to convert. See `td-pop-family` skill
 - **glslMAT on POPs: `Cd`/`N` silent failure** — referencing `Cd` or `N` as vertex attributes silently kills rendering (geometry vanishes, no errors). Use `TDPointColor()` for vertex color, derive normals via `dFdx/dFdy(worldPos)` in fragment shader
 - **lineMAT per-line color** — `linecoloratt='Color'` reads per-primitive `Color` (RGBA incl alpha). Without it, lines use flat `colorr/g/b`
+- **lineMAT darkens with distance by default** (2025.33550) — `specifylinefarcolor` is on (0.3 grey), blended from `distancenear` 3 to `distancefar` 7: 0.8 at 3 units, 0.3 at 7. Turn it off for even lines
+- **See-through lineMAT lines flicker where they overlap** (2025.33550, [thread](https://forum.derivative.ca/t/flickering-after-mat-blending-is-enabled/281198)) — their order changes on every render. Use fully additive blending, or constantMAT; `depthwriting=0` is enough only if all lines share one color
 - **lineMAT width vanishes under normalized camera** — `widthaffectedbyfov=ON` scales width with orthowidth; normalizing the cam (orthowidth 1920→1.0) makes lines sub-pixel/invisible. Fixed-resolution output: `widthaffectedbyfov=OFF` + pixel widths
