@@ -9,6 +9,11 @@ versions are tracked in `VERSION` and the Claude plugin manifests.
 ## [Unreleased]
 
 ### Added
+- **`td-pop-family`: copied locked POPs are empty, `dimension` after a Delete
+  POP, and the Thin block's Enabled and Invert defaults** (build 2025.33550).
+  Reference: `points()`, `prims()` and `verts()` need keyword `startIndex` and
+  `count`, what Proximity POP's Max Lines per Point doesn't guarantee, and a
+  link to the request about the Convert and Triangulate POP warnings.
 - **`td-pop-family`: Proximity POP's Remove Unused Points needs two inputs**
   (build 2025.33550, linked to the forum thread); with one, a Primitive POP
   removes the unused points.
