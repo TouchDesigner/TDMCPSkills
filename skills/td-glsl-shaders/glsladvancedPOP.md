@@ -34,7 +34,7 @@ For output whose size the shader decides (e.g. triangles between near points). C
 ### Line strips
 
 Checked on 2025.33550:
-- `maxlinestripsmode`/`maxlsvertsmode` = custom, `topoinfo=fromparams`. End each strip in `I[]` with `0xFFFFFFFFu`: the documented `cTDPrimIndexRestart` isn't declared ([report](https://forum.derivative.ca/t/glsl-pops-ctdprimindexrestart-is-documented-but-not-declared/1033394))
+- `maxlinestripsmode`/`maxlsvertsmode` = custom, `topoinfo=fromparams`. End each strip in `I[]` with `cTDPrimRestartIndex` (`0xFFFFFFFFu`)
 - `maxlsverts` counts the restarts: strips × (points + 1). Without them the last strip is cut short
 - **`lsinfoupdate=auto`** — the default, Zero, renders the strips wrongly even when `I[]` is right
 - **Never let a GPU-set strip count reach 0 with a lineMAT** ([report](https://forum.derivative.ca/t/line-mat-hangs-the-gpu-when-a-pops-line-strip-count-set-on-the-gpu-is-0/1033356)) — a topologyPOP that takes `linestripcountattr` = 0 still reports 1 primitive, and drawing it with a lineMAT hangs the GPU: TD freezes, and one such hang on macOS ended in a logout. When there is nothing to draw, write one valid strip with `LineWidth` 0 and a count of 1
