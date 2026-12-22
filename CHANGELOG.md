@@ -8,6 +8,40 @@ versions are tracked in `VERSION` and the Claude plugin manifests.
 
 ## [Unreleased]
 
+### Added
+- **`td-pop-family`: a long Neighbor POP search closes TouchDesigner on macOS**
+  (build 2025.33550, linked to the forum report).
+- **`td-pop-family`: copied locked POPs are empty, `dimension` after a Delete
+  POP, and the Thin block's Enabled and Invert defaults** (build 2025.33550).
+  Reference: `points()`, `prims()` and `verts()` need keyword `startIndex` and
+  `count`, what Proximity POP's Max Lines per Point doesn't guarantee, and a
+  link to the request about the Convert and Triangulate POP warnings.
+- **`td-pop-family`: Proximity POP's Remove Unused Points needs two inputs**
+  (build 2025.33550, linked to the forum thread); with one, a Primitive POP
+  removes the unused points.
+- **`td-pop-family`: Proximity POP outputs some lines twice** (build
+  2025.33550, linked to the forum report): which Duplicate Lines settings
+  remove them, and a GLSL way to remove them with two inputs.
+- **`td-pop-family`: Delaunay POP leaves points out of the triangulation at
+  many point counts** (build 2025.33550, linked to the forum report), and pass
+  settings that avoid Automatic Number of Passes. Reference: `delaunayPOP`.
+- **`td-pop-family`: Delete POP on input with primitives** keeps only points a
+  primitive uses, and its Keep operation keeps every primitive touching a kept
+  point (build 2025.33550, linked to the forum docs request); how to select
+  points exactly.
+- **`td-pop-family`: an index pattern with an empty result selects everything**
+  in Group POP and Delete POP (build 2025.33550, linked to the forum report);
+  use an Attribute block when a selection can be empty.
+- **`td-pop-family` reference:** Neighbor POP's Closest lists (exact nearest
+  within Max Distance, nearest first, padding value, GLSL access); holding a
+  result with a locked Null POP; which Convert and Triangulate POP modes warn
+  when there is nothing to convert; `numPrims(max=True, primType=...)` and
+  array attribute values in Python.
+
+### Fixed
+- **`td-pop-family` reference: `proximityPOP`** connects points within a
+  distance range; it was described as finding the closest point on input 2.
+
 ## [1.4.5] - 2026-12-10
 
 ### Changed
