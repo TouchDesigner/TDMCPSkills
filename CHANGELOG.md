@@ -15,15 +15,15 @@ versions are tracked in `VERSION` and the Claude plugin manifests.
   through `onReceiveMIDI`, with timestamp checks that filter out all three.
   Checked on 2025.33550.
 - **`midiinmapCHOP` channel names.** `td-chop-family`: only map rows named
-  `s<number>` or `b<number>` receive input; other names make channels that never
-  change. Checked on 2025.33550.
+  `s<number>` or `b<number>` work; other names make channels that never change or
+  stick at 1. Checked on 2025.33550.
 - **MIDI Device Mapper maps from Python.** `td-chop-family`: where maps live
   in `/local/midi`, the message syntax, and refreshing the dialog. `td-dat-family`:
   a `midiinDAT` makes its own docked callbacks DAT. Checked on 2025.33550.
 - **More MIDI and Parameter Execute findings.** `td-dat-family`: use the
   2-argument `onValueChange(par, prev)` (the older 3-argument form passes a
   Toggle as `'on'`/`'off'`), and Parameter Execute callback timing;
-  a MIDI In DAT reading itself warns harmlessly. `td-chop-family` reference: MIDI
+  the MIDI In DAT's `onReceiveMIDI(dat, event)` form. `td-chop-family` reference: MIDI
   Out's Automatic Note Off and testing over IAC. Checked on 2025.33550.
 - **Menus refuse empty entries.** `td-comp-architecture`: an empty string in
   `menuNames` or `menuLabels` raises `SystemError`. Checked on 2025.33550.
