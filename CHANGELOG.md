@@ -8,6 +8,34 @@ versions are tracked in `VERSION` and the Claude plugin manifests.
 
 ## [Unreleased]
 
+### Added
+- **`td-top-family`: Depth TOP's blank first read, and the frame Texture 3D TOP
+  loses after creation or Reset** (build 2025.33550).
+- **`td-chop-family`: a Script CHOP bug that causes extra cooks** when Modify
+  Outside of Cook is on, and how to avoid it.
+- **`td-comp-architecture`: Geo Text COMP baseline alignment** uses the last
+  line of multi-line text, and how to anchor the first.
+- **`td-top-family`: a Cache TOP keeps the first image it reads in a frame.**
+- **`td-top-family`: Brightness multiplies** in the Level and Luma Level TOPs
+  (Brightness 1 and 2) and the Layer Mix TOP's layers, though the Level docs
+  say it adds and the Layer Mix docs don't say.
+- **`td-top-family`: a TOP's Resolution is used by Fit and Limit Resolution**
+  too, though its docs say Custom Resolution only.
+- **`td-comp-architecture`: Geo Text COMP Lift Towards Camera's unit,** a
+  thousandth of a world unit.
+- **`td-comp-architecture`: Geo Text COMP Skew's unit,** a shear factor about
+  the baseline (1 tilts 45°).
+- **`td-comp-architecture`: Geo Text COMP sizes in Python** ignore Text
+  Bounding Box mode, and where `layoutText()` origins sit.
+- **`td-comp-architecture`: Geo Text COMP text sits in its layout box,**
+  centred at (10, 10) by default rather than at the origin.
+- **`td-top-family`: a Ramp TOP's colour outside its keys** blends towards
+  the key at the other end, whatever Extend Left / Right say; add keys at 0
+  and 1.
+- **`td-top-family`: a new Table DAT starts with one empty row,** which puts
+  a ramp's header in row 1.
+  All checked on 2025.33550.
+
 ## [1.4.5] - 2026-12-10
 
 ### Changed

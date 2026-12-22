@@ -59,6 +59,8 @@ Built-in sequence parameters (constantCHOP `const`, glslTOP `vec`, etc.) default
 
 When a scriptCHOP is driven by an extension, **always** use `modoutsidecook=True` and write data from the extension. Never split logic between extension and scriptCHOP callbacks. Pattern: extension parses data → calls `chop.clear()`, `chop.numSamples = n`, appends channels and writes values. The scriptCHOP callbacks should be empty defaults.
 
+**Extra cooks** (bug, 2025.33550) — an op reading this scriptCHOP cooks twice if one of its pars or other inputs changes in the same frame as the write and it also cooks in that frame. Cook or read it the frame after instead. [Report](https://forum.derivative.ca/t/script-chop-forcing-extra-cooks/1031211)
+
 ## Output Convention
 
 End every CHOP chain with a `nullCHOP`. Other ops reference it via expression: `op('null_name')['channel']`
