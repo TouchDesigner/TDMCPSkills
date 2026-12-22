@@ -56,6 +56,8 @@ End every TOP chain with a `nullTOP`. Set `viewer=true` on important outputs.
 - **selectTOP stale references** — renaming source silently breaks the `top` parameter
 - **moviefileinTOP paths** — relative to .toe file, not project root
 - **depthTOP format** — use `pixelformat=rgba16float` + `depthspace=reranged` for usable 0-1 values
+- **depthTOP blank at 128 x 128** (2025.33550, [report](https://forum.derivative.ca/t/depth-top-gives-a-blank-128-x-128-image-if-the-render-top-cooks-first-each-frame/1033389)) — if its renderTOP already cooked this frame before anything asked for depth, the first read holds only Far, with no error. The next frame is right. In scripts, cook the depthTOP first
+- **texture3dTOP loses the first frame recorded after creation or Reset** (2025.33550, [report](https://forum.derivative.ca/t/texture-3d-top-the-first-frame-recorded-after-creation-or-reset-is-lost/1033390)) — record one more. Resuming after a pause loses nothing. `replacesingle` writes on every cook, even with `active` off
 - **constantTOP defaults to white** — RGBA is (1,1,1,1) not (0,0,0,0). Set `colorr/g/b=0` and `alpha=0` for a clear/empty image
 - **feedbackTOP resolution** — on reset, uses input resolution; next frame onward, uses `top` target's resolution. If these differ, resolution changes after first frame. Set `outputresolution='custom'` referencing a single source of truth (custom parameter) for consistent behavior
 - **cacheTOP keeps the frame's first image** — if its input re-cooks later in the same frame, the cache doesn't update until the next (2025.33550)

@@ -9,6 +9,8 @@ versions are tracked in `VERSION` and the Claude plugin manifests.
 ## [Unreleased]
 
 ### Added
+- **`td-top-family`: Depth TOP's blank first read, and the frame Texture 3D TOP
+  loses after creation or Reset** (build 2025.33550).
 - **`td-chop-family`: a Script CHOP bug that causes extra cooks** when Modify
   Outside of Cook is on, and how to avoid it.
 - **`td-comp-architecture`: Geo Text COMP baseline alignment** uses the last
