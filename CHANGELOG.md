@@ -9,6 +9,8 @@ versions are tracked in `VERSION` and the Claude plugin manifests.
 ## [Unreleased]
 
 ### Added
+- **`td-glsl-shaders` `glsladvancedPOP.md`: a line strip count of 0, set on the
+  GPU, hangs a Line MAT** (build 2025.33550, linked to the forum report).
 - **`td-glsl-shaders` `glsladvancedPOP.md`: line strips, array attributes, a GPU
   hash table, and the "Invalid POP for number of points attribute" error**
   (build 2025.33550).
