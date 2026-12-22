@@ -40,7 +40,7 @@ Routes parameter changes to handlers. Standard setup:
 - **Fires NEXT cook** — a pulse handled here is observable the following tick; same-tick reads of the result miss it
 - **No re-entry** — a par set inside the callback fires no second callback; finish the work in the first (verified 2025.33550)
 - **Same op, new path = no callback** — changing an OP par from `./a` to `a`'s full path is not a value change (verified 2025.33550)
-- **New COMP, same script = no callback** — after `copy()` or `loadTox()`, pulses and value changes made in the same script reach no Parameter Execute DAT inside the new COMP, with no error. `create()` is fine. Make the changes a frame later with `run(..., delayFrames=1)` (verified 2025.33550). [Report](https://forum.derivative.ca/t/parameter-execute-dat-missing-script-changes/1032598)
+- **New COMP, same script = no callback** — after `copy()`, `loadTox()` or an update by cloning (`enablecloningpulse`), pulses and value changes made in the same script reach no Parameter Execute DAT that just arrived, with no error. `create()` is fine. Make the changes a frame later with `run(..., delayFrames=1)` (verified 2025.33550). [Report](https://forum.derivative.ca/t/parameter-execute-dat-missing-script-changes/1032598)
 
 Key callbacks:
 ```python

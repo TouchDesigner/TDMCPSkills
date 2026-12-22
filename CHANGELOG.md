@@ -25,6 +25,11 @@ versions are tracked in `VERSION` and the Claude plugin manifests.
   (`td-chop-family`); pulse parameters following expressions and clearing
   `bindExpr` (`td-comp-architecture`).
 
+### Changed
+- **`td-dat-family`: a Parameter Execute DAT that arrives by cloning** also misses
+  changes made in the same script, like one from `copy()` or `loadTox()` (build
+  2025.33550).
+
 ## [1.4.5] - 2026-12-10
 
 ### Changed
