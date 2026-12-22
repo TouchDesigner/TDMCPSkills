@@ -9,6 +9,11 @@ versions are tracked in `VERSION` and the Claude plugin manifests.
 ## [Unreleased]
 
 ### Added
+- **`td-glsl-shaders` `glsladvancedPOP.md`: line strips, array attributes, a GPU
+  hash table, and the "Invalid POP for number of points attribute" error**
+  (build 2025.33550).
+- **`td-glsl-shaders`: the CPU cost of many expression-driven POP uniforms**
+  (build 2025.33550).
 - **`td-glsl-shaders` `glsladvancedPOP.md`: output whose count is known only on
   the GPU**: an atomic counter attribute, a Max Triangles budget, and a Topology
   POP that takes the triangle count from the counter (build 2025.33550).

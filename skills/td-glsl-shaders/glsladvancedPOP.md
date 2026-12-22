@@ -7,7 +7,7 @@ Multi-class read/write compute shader. Use for simultaneous point/vert/prim writ
 When each output buffer is declared (2025.33550):
 - `oTDPoint_*[]` — always, with `maxpointsmode` From Input or Custom, even at 0 points
 - `oTDPrim_*[]`, `oTDVert_*[]` — only when some primitives are allocated: input primitives (From Input) or a Custom Max of any type > 0 (triangles, lines, point prims...). No input primitives with From Input, or Custom 0 with nothing else, fails to compile
-- `I[]` — only when `maxtrianglesmode` is Custom, even at 0. From Input fails to compile, even when the input has triangles
+- `I[]` — only when a Max Primitives mode is Custom: `maxtrianglesmode` even at 0, or `maxlinestripsmode` with `maxlsvertsmode`. From Input fails to compile, even when the input has triangles
 - **"Undeclared identifier" / "Compile failed" = check these modes and counts** (expressions may not evaluate if input isn't connected yet)
 
 ## Output Attributes
@@ -15,6 +15,7 @@ When each output buffer is declared (2025.33550):
 - **Create Attribs** — a new attribute (class, name, type) is writable as `oTDPoint_`/`oTDPrim_`/`oTDVert_` and readable downstream without being listed in the output attributes (2025.33550, Initialize Output Attributes on or off)
 - **Output Attributes** (`ptoutputattrs`/`primoutputattrs`/`vertoutputattrs`) — needed to write an attribute the input already has (e.g. `P`): unlisted, the shader fails to compile
 - Listing a created attribute too does no harm
+- **Array attribute** — `attr0isarray=1`, `attr0arraysize=K`: write `oTDPoint_Name[point][slot]`, read downstream with `TDInPoint_Name(input, point, slot)`. `[point * K + slot]` fails to compile
 
 ## Output Count Control
 
@@ -29,6 +30,18 @@ For output whose size the shader decides (e.g. triangles between near points). C
 - **Real count**: `topologyPOP` after it, `topoinfo=fromattrs`, `topoinfopop` = the GLSL Advanced POP, `topoinfoclass=point`, `trianglecountmode=set`, `trianglecountattr=TriCount`, other count modes `zero`. The count stays on the GPU: no download, no stall
 - Past the budget the Topology POP caps at Max Triangles; with nothing written it outputs 0 primitives, no warnings
 - Python can't read `I[]` directly: to check output, a `glslPOP` (`attrclass=vertex`) writes `TDInputPointIndex(0, TDIndex())` to a uint vertex attribute, read with `vertAttributes['Name'].vals()`
+
+### Line strips
+
+Checked on 2025.33550:
+- `maxlinestripsmode`/`maxlsvertsmode` = custom, `topoinfo=fromparams`. End each strip in `I[]` with `0xFFFFFFFFu`: the documented `cTDPrimIndexRestart` isn't declared ([report](https://forum.derivative.ca/t/glsl-pops-ctdprimindexrestart-is-documented-but-not-declared/1033394))
+- `maxlsverts` counts the restarts: strips × (points + 1). Without them the last strip is cut short
+- **`lsinfoupdate=auto`** — the default, Zero, renders the strips wrongly even when `I[]` is right
+
+### Hash table on the GPU
+
+- `outputaccess=readwrite` and a `uint` point attribute; output points are the slots (`maxpoints` a power of two, `pointcountinfo=fromparams`, `numthreadsmode=inputpoint`)
+- Claim: `old = atomicCompSwap(oTDPoint_Used[s], 0u, key)`; done if `old` is 0 or `key`, else try the next slot. Keys start at 1
 
 ## Multi-Pass
 
@@ -47,6 +60,7 @@ For iterative processing (cut→cache→cut again), use `cachePOP → nullPOP (l
 
 ## Pitfalls
 
+- **"Invalid POP for number of points attribute"** (2025.33550, [report](https://forum.derivative.ca/t/glsl-advanced-pop-point-count-set-without-an-attribute-fails-only-when-the-inputs-count-is-on-the-gpu/1033395)) — `pointcountmode=set` with no attribute chosen works until the input's count is on the GPU (e.g. a deletePOP removed points). Set `pointcountinfo=fromparams`
 - **Create Attribs name conflict** — if input data has an attribute with the same name as a Create Attribs entry, compilation fails (`AttPrimData1: nameless block contains a member that already has a name at global scope`). Use `attributePOP` with `deleteprim`/`deletepoint` to strip conflicting attrs before re-entry in feedback/cache loops
 - **`centroid`** — GLSL 4.60 reserved keyword
 - **Vertex soup fallback** — when not writing `I[]`: `convertPOP`(deleteprims) + `primitivePOP`(set, triangles, all). An undeclared `I[]` means `maxtrianglesmode` isn't Custom (see Buffer Allocation)
