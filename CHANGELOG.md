@@ -9,6 +9,8 @@ versions are tracked in `VERSION` and the Claude plugin manifests.
 ## [Unreleased]
 
 ### Added
+- **`td-pop-family`: a long Neighbor POP search closes TouchDesigner on macOS**
+  (build 2025.33550, linked to the forum report).
 - **`td-pop-family`: copied locked POPs are empty, `dimension` after a Delete
   POP, and the Thin block's Enabled and Invert defaults** (build 2025.33550).
   Reference: `points()`, `prims()` and `verts()` need keyword `startIndex` and
