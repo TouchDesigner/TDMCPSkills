@@ -106,7 +106,7 @@ vec4 TDAttrib_<Name>(int arrayIdx);  // per-vertex, auto-indexed
 ```glsl
 layout(location = 0) out vec4 oFragColor[TD_NUM_COLOR_BUFFERS];
 ```
-Set `numcolorbufs` on operator. Use `renderselectTOP` to split outputs downstream.
+Set `numcolorbufs` on operator. Use `renderselectTOP` to split outputs downstream. With Depth Peel or Order Independent Transparency on, the renderTOP allows only 1 color buffer (it warns): pack the data into one, or render twice (2025.33550).
 
 ## Template: Minimal Pixel Shader
 
