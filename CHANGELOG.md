@@ -8,6 +8,13 @@ versions are tracked in `VERSION` and the Claude plugin manifests.
 
 ## [Unreleased]
 
+### Added
+- **`td-mat-family`: Line MAT's default far color, flicker where see-through lines
+  overlap, and how a Point Sprite MAT picks a texture array layer** (build
+  2025.33550).
+- **`td-mat-family`, `td-glsl-shaders`: what Depth Peel needs from a GLSL MAT, and
+  its limit of one color buffer** (build 2025.33550, linked to the docs request).
+
 ## [1.4.5] - 2026-12-10
 
 ### Changed
