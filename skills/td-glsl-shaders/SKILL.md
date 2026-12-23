@@ -53,6 +53,7 @@ To use N uniforms, first set the sequence block count, then access `vec0name`, `
 - **`vec` sequence** — runtime uniforms, GPU reads value each frame. Use for any parameter that changes at runtime (expressions, custom pars, animated values)
 - **`const` sequence** — baked into shader source, triggers full recompilation on every value change. Use ONLY for truly static compile-time constants
 - **Wrong choice causes hard switching** — `const` with expression-driven values recompiles each frame and produces threshold jumps instead of smooth interpolation
+- **Many expression-driven uniforms cost CPU time** (2025.33550) — 42 of them took 250 us per cook, against 93 us as constants. Pass them as one float array instead (Arrays page), from a parameterCHOP + shuffleCHOP (`method=seqall`): with 40, 690 us became 160, CHOPs included
 
 ## Key Rules
 

@@ -8,6 +8,25 @@ versions are tracked in `VERSION` and the Claude plugin manifests.
 
 ## [Unreleased]
 
+### Added
+- **`td-glsl-shaders` `glsladvancedPOP.md`: a line strip count of 0, set on the
+  GPU, hangs a Line MAT** (build 2025.33550, linked to the forum report).
+- **`td-glsl-shaders` `glsladvancedPOP.md`: line strips, array attributes, a GPU
+  hash table, and why "Invalid POP for number of points attribute" appears only
+  when the input's count is on the GPU** (build 2025.33550).
+- **`td-glsl-shaders`: the CPU cost of many expression-driven POP uniforms**
+  (build 2025.33550).
+- **`td-glsl-shaders` `glsladvancedPOP.md`: output whose count is known only on
+  the GPU**: an atomic counter attribute, a Max Triangles budget, and a Topology
+  POP that takes the triangle count from the counter (build 2025.33550).
+
+### Fixed
+- **`td-glsl-shaders` `glsladvancedPOP.md`: when output buffers are declared**
+  (tested on 2025.33550): `oTDPoint_*` always; `oTDPrim_*`/`oTDVert_*` when any
+  primitives are allocated; `I[]` only with a Custom Max Triangles, even at 0. A created attribute doesn't need to be listed in the output attributes;
+  an input attribute does. The vertex soup fallback no longer suggests `I[]`
+  can be unavailable with Custom Max Triangles.
+
 ## [1.4.5] - 2026-12-10
 
 ### Changed
