@@ -19,6 +19,7 @@ Build CHOP chains for audio, animation, LFOs, and data-driven parameter control.
 - `noiseCHOP` — smooth random (types: sparse, harmonic, random — check `get_help`)
 - `audiodevinCHOP` — audio input
 - `oscCHOP`, `midiinCHOP` — external data
+- `midiinmapCHOP` — MIDI by Device Mapper name (`s1`, `b1`). Building a map in Python: see `reference.md`
 - `animationCHOP` — keyframed curves
 - `timerCHOP` — timed sequences, state machine (see `reference.md`)
 - `constantCHOP` — fixed values. Sequence pars: `const0name`/`const0value`, `const1name`/`const1value`, etc.
@@ -83,3 +84,5 @@ Use `inspect_values(path, include_samples=true)` to read full sample arrays from
 - **CHOP reference syntax** — use `op('path')['channelname']` not `op('path').chan('name')`
 - **Rate mismatch** — different CHOPs may run at different sample rates, use resampleCHOP
 - **scriptCHOP exec() scope** — `exec(op('dat').text)` in TD Python: nested functions can't access file-scope variables. Use flat loop structure or inline all logic in main loop body
+- **midiinmapCHOP channel names** — only map rows named `s<number>` (in `sliders`) or `b<number>` (in `buttons`) work. Any other name (`shift`, `knob`, a slider named `b9`) makes a channel that never changes, with no error; a button named `s9` goes to 1 and never back to 0. Message edits apply at once; renames show on the next cook (2025.33550). [Report](https://forum.derivative.ca/t/midi-in-map-chop-channels-with-custom-names-do-not-receive-input/1032531)
+- **MIDI devices gone, no error** (bug, macOS, 2025.33550) — if macOS's `MIDIServer` restarts while TD is open, `sysinfo.MIDIInputs`/`MIDIOutputs` stay empty and MIDI input stops. Toggling `active` or making a new `midiinDAT` doesn't help. Open another MIDI program, leave it running, then restart TD. [Report](https://forum.derivative.ca/t/touchdesigner-loses-all-midi-devices-when-macoss-midi-service-restarts-and-doesnt-get-them-back/1033620)

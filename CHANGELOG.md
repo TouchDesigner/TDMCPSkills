@@ -8,6 +8,33 @@ versions are tracked in `VERSION` and the Claude plugin manifests.
 
 ## [Unreleased]
 
+### Added
+- **MIDI In DAT findings.** `td-dat-family`: phantom rows after every incoming
+  SysEx (bug), garbage rows with huge timestamps when several messages arrive in
+  one frame (bug), and a new MIDI In DAT replaying its port's earlier messages
+  through `onReceiveMIDI`, with timestamp checks that filter out all three.
+  Checked on 2025.33550.
+- **`midiinmapCHOP` channel names.** `td-chop-family`: only map rows named
+  `s<number>` or `b<number>` work; other names make channels that never change or
+  stick at 1. Checked on 2025.33550.
+- **MIDI Device Mapper maps from Python.** `td-chop-family`: where maps live
+  in `/local/midi`, the message syntax, and refreshing the dialog. `td-dat-family`:
+  a `midiinDAT` makes its own docked callbacks DAT. Checked on 2025.33550.
+- **More MIDI and Parameter Execute findings.** `td-dat-family`: use the
+  2-argument `onValueChange(par, prev)` (the older 3-argument form passes a
+  Toggle as `'on'`/`'off'`), and Parameter Execute callback timing;
+  the MIDI In DAT's `onReceiveMIDI(dat, event)` form. `td-chop-family` reference: MIDI
+  Out's Automatic Note Off and testing over IAC. Checked on 2025.33550.
+- **Menus refuse empty entries.** `td-comp-architecture`: an empty string in
+  `menuNames` or `menuLabels` raises `SystemError`. Checked on 2025.33550.
+- **StrMenu values and operator names.** `td-comp-architecture`: a StrMenu keeps a
+  value its menu no longer lists, and `tdu.validName` (not `legalName`) makes safe
+  operator names. Checked on 2025.33550.
+- **Three more reported bugs.** `td-chop-family`: a gap in the MIDI Device Mapper's
+  IDs breaks `/local/maps`, and TD loses its MIDI devices when macOS's MIDI service
+  restarts. `td-comp-architecture`: a deleted copy's error can stay on the original.
+  Checked on 2025.33550.
+
 ## [1.4.5] - 2026-12-10
 
 ### Changed

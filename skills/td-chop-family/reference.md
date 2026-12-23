@@ -87,3 +87,22 @@ countCHOP `offtoon` menu values: `inc`/`dec`/`reset` (not `countup`/`countdown`)
 - Use selectCHOP `chop` param pointing at null_state to avoid backward wires. Wire selectCHOP → feedbackCHOP → chain → null_state
 - CHOPs without wire outputs don't cook (demand-driven). Add nullCHOP downstream to force recooking
 - triggerCHOP won't re-fire when input stays above threshold. Use chopexecuteDAT onOffToOn for reliable event detection from CHOP transitions
+
+# MIDI Device Mapper Maps (verified 2025.33550)
+
+The MIDI Device Mapper dialog stores everything in `/local/midi`, saved with the .toe:
+
+- `device` table — columns `id, indevice, outdevice, definition, channel`. `definition` is the map COMP's path; `midiinmapCHOP.par.id` picks the row
+- **Keep each `id` equal to its row number** (bug) — `/local/maps/idN` reads row N, not the row whose `id` is N. After a gap (the dialog's delete button leaves one) it uses another device's map, or shows a `NoneType` TypeError on Clone Master. `midiinmapCHOP` isn't affected. [Report](https://forum.derivative.ca/t/midi-device-mapper-after-deleting-a-device-local-maps-uses-the-wrong-map-or-shows-an-error/1033521)
+- A map is a copy of `/local/midi/template` in `/local/midi/userdevices` (the dialog's Add Device does just this). Fill its `sliders` (`name, message`) and `buttons` (`name, on, off`) tables; `attributes` row `name` holds the map's name
+- Messages are hex bytes: `b? 07 --`. `?` = the device row's `channel` (1–16); a literal nibble (`b2 07 --`) maps one channel when a device spans several. `--` = any value; sliders scale it to 0–1
+- Buttons: `9? 3c --` on, `8? 3c --` off. A blank off cell makes a one-sample pulse; an off cell equal to the on cell makes a toggle (each message flips 0/1)
+- Names must be `s<number>` / `b<number>` (see SKILL.md Pitfalls)
+- An open dialog only lists a new map after `op('/ui/dialogs/dialog_mapper/device_list/eval2').cook(force=True)`; the dialog exists only once opened (`ui.openMIDIDeviceMapper()`)
+- Built-in maps are at `/sys/devices/midi/*`
+
+# MIDI Out and Testing over IAC (verified 2025.33550, macOS)
+
+- `midioutCHOP` **Automatic Note Off** (`autonoteoff`) defaults to `end`: every MIDI Out CHOP sends All Notes Off (CC 123) on all 16 channels when the timeline stops. Set `none` to stop it
+- On a loopback port (IAC) those come back as input. A learner or logger reading the same port should skip CC 120–127 (channel mode messages)
+- The IAC driver itself turns a velocity-0 Note On (`90 3c 00`) into `80 3c 40`; hardware's `90 nn 00` reaches TD unchanged
