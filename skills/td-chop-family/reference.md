@@ -93,6 +93,7 @@ countCHOP `offtoon` menu values: `inc`/`dec`/`reset` (not `countup`/`countdown`)
 The MIDI Device Mapper dialog stores everything in `/local/midi`, saved with the .toe:
 
 - `device` table — columns `id, indevice, outdevice, definition, channel`. `definition` is the map COMP's path; `midiinmapCHOP.par.id` picks the row
+- **Keep each `id` equal to its row number** (bug) — `/local/maps/idN` reads row N, not the row whose `id` is N. After a gap (the dialog's delete button leaves one) it uses another device's map, or shows a `NoneType` TypeError on Clone Master. `midiinmapCHOP` isn't affected. [Report](https://forum.derivative.ca/t/midi-device-mapper-after-deleting-a-device-local-maps-uses-the-wrong-map-or-shows-an-error/1033521)
 - A map is a copy of `/local/midi/template` in `/local/midi/userdevices` (the dialog's Add Device does just this). Fill its `sliders` (`name, message`) and `buttons` (`name, on, off`) tables; `attributes` row `name` holds the map's name
 - Messages are hex bytes: `b? 07 --`. `?` = the device row's `channel` (1–16); a literal nibble (`b2 07 --`) maps one channel when a device spans several. `--` = any value; sliders scale it to 0–1
 - Buttons: `9? 3c --` on, `8? 3c --` off. A blank off cell makes a one-sample pulse; an off cell equal to the on cell makes a toggle (each message flips 0/1)

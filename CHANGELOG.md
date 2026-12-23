@@ -30,6 +30,10 @@ versions are tracked in `VERSION` and the Claude plugin manifests.
 - **StrMenu values and operator names.** `td-comp-architecture`: a StrMenu keeps a
   value its menu no longer lists, and `tdu.validName` (not `legalName`) makes safe
   operator names. Checked on 2025.33550.
+- **Three more reported bugs.** `td-chop-family`: a gap in the MIDI Device Mapper's
+  IDs breaks `/local/maps`, and TD loses its MIDI devices when macOS's MIDI service
+  restarts. `td-comp-architecture`: a deleted copy's error can stay on the original.
+  Checked on 2025.33550.
 
 ## [1.4.5] - 2026-12-10
 
