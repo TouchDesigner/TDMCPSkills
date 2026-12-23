@@ -19,7 +19,7 @@ When each output buffer is declared (2025.33550):
 
 ## Output Count Control
 
-Output more points/triangles than input: `maxpointsmode`=custom + `topoinfo`=fromparams + `pointcountmode`=set. Same for triangles.
+Output more points/triangles than input: `maxpointsmode`=custom + `pointcountinfo`=fromparams + `topoinfo`=fromparams + `pointcountmode`=set. Same for triangles.
 
 ### Count known only on the GPU (atomic counter)
 
@@ -61,7 +61,7 @@ For iterative processing (cut→cache→cut again), use `cachePOP → nullPOP (l
 
 ## Pitfalls
 
-- **"Invalid POP for number of points attribute"** (2025.33550, [report](https://forum.derivative.ca/t/glsl-advanced-pop-point-count-set-without-an-attribute-fails-only-when-the-inputs-count-is-on-the-gpu/1033395)) — `pointcountmode=set` with no attribute chosen works until the input's count is on the GPU (e.g. a deletePOP removed points). Set `pointcountinfo=fromparams`
+- **"Invalid POP for number of points attribute"** (2025.33550, [report](https://forum.derivative.ca/t/glsl-advanced-pop-point-count-set-without-an-attribute-fails-only-when-the-inputs-count-is-on-the-gpu/1033395)) — `pointcountmode=set` with no attribute chosen, and `pointcountinfo` at its default, `input`. While the input's count is on the CPU, `set` is ignored and Max Points is the count, so nothing fails until the count is on the GPU (e.g. a deletePOP removed points). Set `pointcountinfo=fromparams`, or `fromattrs` with a count attribute
 - **Create Attribs name conflict** — if input data has an attribute with the same name as a Create Attribs entry, compilation fails (`AttPrimData1: nameless block contains a member that already has a name at global scope`). Use `attributePOP` with `deleteprim`/`deletepoint` to strip conflicting attrs before re-entry in feedback/cache loops
 - **`centroid`** — GLSL 4.60 reserved keyword
 - **Vertex soup fallback** — when not writing `I[]`: `convertPOP`(deleteprims) + `primitivePOP`(set, triangles, all). An undeclared `I[]` means `maxtrianglesmode` isn't Custom (see Buffer Allocation)

@@ -12,8 +12,8 @@ versions are tracked in `VERSION` and the Claude plugin manifests.
 - **`td-glsl-shaders` `glsladvancedPOP.md`: a line strip count of 0, set on the
   GPU, hangs a Line MAT** (build 2025.33550, linked to the forum report).
 - **`td-glsl-shaders` `glsladvancedPOP.md`: line strips, array attributes, a GPU
-  hash table, and the "Invalid POP for number of points attribute" error**
-  (build 2025.33550).
+  hash table, and why "Invalid POP for number of points attribute" appears only
+  when the input's count is on the GPU** (build 2025.33550).
 - **`td-glsl-shaders`: the CPU cost of many expression-driven POP uniforms**
   (build 2025.33550).
 - **`td-glsl-shaders` `glsladvancedPOP.md`: output whose count is known only on
